@@ -80,3 +80,54 @@ def _masked_state(state: ConvState) -> ConvState:
             questions=[mask(question) for question in state.prep_items.questions],
         ),
     })
+
+
+def find_candidates(text: str, domain: Domain, facts: dict) -> list[Candidate]:
+    try:
+        return search(text, domain, facts)
+    except FileNotFoundError:
+        # 의미 검색 파일이 준비되기 전에도 기존 로컬 키워드 검색으로 안내한다.
+        return search(text, domain, facts, mode="keyword")
+
+
+def _prepare(req: ChatRequest, detection: Detection, state: ConvState, metrics: ChatMetrics) -> PreparedTurn:
+    from app.agents.reviewer import conditions_of
+
+    with metrics.measure("guard"):
+        text = mask(req.text)
+        history = [mask(item.text) for item in req.history if item.role == "user"]
+        state = _masked_state(state)
+    with metrics.measure("search"):
+        primary: Domain = "legal" if state.concern_raised else "livelihood"
+        candidates = {primary: find_candidates(text, primary, {})}
+        if primary == "livelihood" and search(text, "legal", {}, mode="keyword"):
+            candidates["legal"] = find_candidates(text, "legal", {})
+        by_id = {candidate.service_id: candidate for group in candidates.values() for candidate in group}
+    with metrics.measure("first_cards"):
+        with closing(connect()) as con:
+            cards = assemble_cards(con, detection, state, gu_code=req.gu_code, dong_code=req.dong_code, support_ids=by_id)
+        cards = [
+            card.model_copy(update={"conditions": list(conditions_of(by_id[card.service_id]))})
+            if isinstance(card, SupportCard) and card.service_id in by_id else card
+            for card in cards
+        ]
+    return PreparedTurn(text, history, _set_document_state(state, cards), cards, candidates)
+
+
+def _set_document_state(state: ConvState, cards: list[Card]) -> ConvState:
+    doc_service_id = next((card.service_id for card in cards if isinstance(card, DocumentCard)), None)
+    return state.model_copy(update={"doc_service_id": doc_service_id})
+
+
+def _fallback_sentence(card: Card) -> Card:
+    if isinstance(card, SafetyCard) and card.first_sentence is None:
+        return card.model_copy(update={
+            "first_sentence": FIRST_SENTENCE_FALLBACK, "first_sentence_is_fallback": True,
+        })
+    return card
+
+
+def _emergency_cards(req: ChatRequest, detection: Detection, state: ConvState) -> list[Card]:
+    with closing(connect()) as con:
+        cards = assemble_cards(con, detection, state, gu_code=req.gu_code, dong_code=req.dong_code)
+    return [_fallback_sentence(card) for card in cards]
