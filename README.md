@@ -188,15 +188,15 @@
 
 | 분류 | 기술 | 사용 목적 |
 | --- | --- | --- |
-| Frontend | ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white) | 가상 주거급여 페이지, 말콩 상담 화면, 지역 안전망 현황 |
-| State, Data | ![TanStack Query](https://img.shields.io/badge/TanStack%20Query-5-FF4154?logo=reactquery&logoColor=white) ![Zustand](https://img.shields.io/badge/Zustand-5-443E38) ![Axios](https://img.shields.io/badge/Axios-1-5A29E4?logo=axios&logoColor=white) | 서버 요청, 대화와 카드 상태, 글씨 크기 설정 |
-| Backend | ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-schema-E92063?logo=pydantic&logoColor=white) | 채팅 API, 웹과의 계약과 AI 출력 형식 검사 |
-| AI | ![LangGraph](https://img.shields.io/badge/LangGraph-1.3-1C3C3C?logo=langchain&logoColor=white) | 총괄, 생계, 법률, 검토 에이전트의 순서와 분기 |
-| Search | ![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-multilingual--e5--small-005CED?logo=onnx&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-2-013243?logo=numpy&logoColor=white) | 이용자의 말과 지원 내용의 의미 비교 |
-| Privacy | ![KoELECTRA](https://img.shields.io/badge/KoELECTRA-%EC%9D%B4%EB%A6%84%20NER-FFD21E?logo=huggingface&logoColor=black) | 대화 속 이름 가리기 |
-| Database | ![SQLite](https://img.shields.io/badge/SQLite-%EC%9D%BD%EA%B8%B0%20%EC%A0%84%EC%9A%A9-003B57?logo=sqlite&logoColor=white) | 복지서비스, 기관, 지식 그래프 저장 |
-| External API | ![Kakao Map](https://img.shields.io/badge/Kakao%20Map-API-FFCD00?logo=kakao&logoColor=black) ![Web Speech API](https://img.shields.io/badge/Web%20Speech%20API-%EC%9D%8C%EC%84%B1%20%EC%9E%85%EB%A0%A5-4285F4?logo=googlechrome&logoColor=white) | 가까운 기관 지도 표시, 말로 입력 |
-| Evaluation, Lint | ![pytest](https://img.shields.io/badge/pytest-tests-0A9EDC?logo=pytest&logoColor=white) ![ESLint](https://img.shields.io/badge/ESLint-10-4B32C3?logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/Prettier-3-F7B93E?logo=prettier&logoColor=black) | 단위 테스트, 시험 문장 측정, 화면 코드 검사 |
+| Frontend | Next.js 16, React 19, TypeScript 5, Tailwind CSS 4 | 가상 주거급여 페이지, 말콩 상담 화면, 지역 안전망 현황 |
+| State, Data | TanStack Query 5, Zustand 5, Axios | 서버 요청, 대화와 카드 상태, 글씨 크기 설정 |
+| Backend | Python 3.12, FastAPI, Pydantic | 채팅 API, 웹과의 계약과 AI 출력 형식 검사 |
+| AI | LangGraph 1.3 | 총괄, 생계, 법률, 검토 에이전트의 순서와 분기 |
+| Search | ONNX Runtime (multilingual-e5-small), NumPy 2 | 이용자의 말과 지원 내용의 의미 비교 |
+| Privacy | KoELECTRA 이름 NER | 대화 속 이름 가리기 |
+| Database | SQLite (읽기 전용) | 복지서비스, 기관, 지식 그래프 저장 |
+| External API | Kakao Map API, Web Speech API | 가까운 기관 지도 표시, 말로 입력 |
+| Evaluation, Lint | pytest, ESLint 10, Prettier 3 | 단위 테스트, 시험 문장 측정, 화면 코드 검사 |
 
 ### 6.3 주요 기능
 
