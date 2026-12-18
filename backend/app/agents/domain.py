@@ -40,7 +40,7 @@ def messages(domain: Domain, state: AgentState, candidates: list[CandidateLike])
             None,
             [
                 "이용자 글(이전 → 이번 순):\n" + wrap_user("\n".join(user_said[-5:])),
-                f"상황 요약: {summary}" if summary and domain == "livelihood" else "",
+                f"상황 요약: {wrap_user(summary)}" if summary and domain == "livelihood" else "",
                 "후보(이 안에서만 고른다):\n" + _candidate_lines(candidates),
             ],
         )
