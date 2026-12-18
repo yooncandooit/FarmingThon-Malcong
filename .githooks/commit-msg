@@ -1,0 +1,48 @@
+#!/bin/sh
+export LC_ALL=C
+
+message=$(sed -e '/^# -* >8 -*$/,$d' -e '/^#/d' "$1" | tr -d '\r')
+subject=$(printf '%s\n' "$message" | sed -n '/[^[:space:]]/{p;q;}')
+[ -z "$subject" ] && exit 0
+
+problems=''
+add() {
+  problems="$problems
+  - $1"
+}
+
+ai_names='claude|anthropic|chatgpt|gpt|openai|codex|copilot|gemini|cursor'
+ai_source="^[[:space:]]*(co-authored-by|claude-session)[[:space:]]*:"
+ai_source="$ai_source|(generated|created|written|made|assisted)[ -](with|by|using)[^a-z]*($ai_names)"
+ai_source="$ai_source|noreply@anthropic\.com|claude\.com/claude-code|claude\.ai/code|🤖"
+if printf '%s\n' "$message" | grep -Eiq "$ai_source"; then
+  add 'AI 출처를 지우세요. Co-Authored-By 줄과 Generated with Claude Code 같은 문구는 남기지 않아요.'
+fi
+
+case "$subject" in
+  'Merge branch '* | 'Merge remote-tracking branch '* | 'Merge pull request '* | 'Merge commit '* | 'Merge tag '*) ;;
+  'Revert "'* | 'fixup! '* | 'squash! '* | 'amend! '*) ;;
+  *)
+    if ! printf '%s\n' "$subject" | grep -Eq '^\[(feat|fix|docs|style|refactor|perf|test|chore|data)\] [^[:space:]]'; then
+      add '[타입] 설명 형식으로 쓰세요. 타입은 feat, fix, docs, style, refactor, perf, test, chore, data 중 하나예요.'
+    fi
+    if [ "$(printf '%s' "$subject" | tr -cd '\352-\355' | wc -c)" -eq 0 ]; then
+      add '설명은 한국어로 쓰세요.'
+    fi
+    length=$(printf '%s' "$subject" | tr -d '\200-\277' | wc -c | tr -d ' ')
+    if [ "$length" -ge 72 ]; then
+      add "첫 줄은 72자 미만으로 쓰세요. 지금은 ${length}자예요."
+    fi
+    ;;
+esac
+
+[ -z "$problems" ] && exit 0
+
+cat >&2 <<EOF
+커밋 메시지가 규칙에 맞지 않아서 커밋하지 않았어요.
+$problems
+
+  쓴 제목: $subject
+  올바른 예: [feat] 준비서 저장 버튼 추가
+EOF
+exit 1

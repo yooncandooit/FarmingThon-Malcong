@@ -1,0 +1,37 @@
+#!/bin/sh
+cd "$(git rev-parse --show-toplevel)/frontend" 2>/dev/null || exit 0
+
+staged() {
+  git diff --cached --name-only --relative --diff-filter=ACMR -z -- "$@"
+}
+
+[ "$(staged src eslint.config.mjs next.config.ts | wc -c)" -eq 0 ] && exit 0
+
+if [ ! -d node_modules ]; then
+  echo 'frontend/node_modules가 없어서 화면 코드 검사를 건너뛰어요. pnpm install을 하면 검사해요.' >&2
+  exit 0
+fi
+
+fail() {
+  echo "$1" >&2
+  exit 1
+}
+
+if [ "$(staged 'src/pages' | wc -c)" -gt 0 ]; then
+  fail 'src/pages에는 파일을 두지 않아요. 화면은 src/app 아래에 만들어 주세요.'
+fi
+
+if [ "$(staged '*.ts' '*.tsx' '*.mjs' | wc -c)" -gt 0 ]; then
+  staged '*.ts' '*.tsx' '*.mjs' | xargs -0 node_modules/.bin/eslint --max-warnings 0 --no-warn-ignored ||
+    fail 'ESLint에서 고칠 것이 있어요. frontend에서 pnpm lint:fix를 실행한 뒤 다시 커밋해 주세요.'
+fi
+
+if [ "$(staged 'src/*.css' 'src/*.json' | wc -c)" -gt 0 ]; then
+  staged 'src/*.css' 'src/*.json' | xargs -0 node_modules/.bin/prettier --check ||
+    fail '형식이 맞지 않아요. frontend에서 pnpm format을 실행한 뒤 다시 커밋해 주세요.'
+fi
+
+[ -f next-env.d.ts ] || exit 0
+types=$(node_modules/.bin/tsc --noEmit --pretty false | grep '^src/')
+[ -z "$types" ] || fail "타입 오류가 있어요.
+$types"
