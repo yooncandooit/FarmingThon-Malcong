@@ -50,22 +50,18 @@ def _rules() -> dict:
     }
 
 
-def _views(text: str) -> tuple[str, ...]:
-    """원문과 띄어쓰기·특수문자를 없앤 문장. 흔한 말(exclude)은 둘 다에서 지운다."""
-    ex = _rules()["exclude"]
-    low = text.lower()
-    return ex.sub(" ", low), ex.sub(" ", _NOISE.sub("", low))
+def _compact(text: str) -> str:
+    """띄어쓰기·특수문자를 없애고 흔한 말(exclude)을 지운 문장. 원문을 따로 보지 않는 이유는 rules.yaml 머리말."""
+    return _rules()["exclude"].sub("|", _NOISE.sub("", text.lower()))
 
 
-def _find(pat: re.Pattern, views: tuple[str, ...], negatable: bool = False) -> str | None:
+def _find(pat: re.Pattern, text: str, negatable: bool = False) -> str | None:
     """걸린 조각을 돌려준다. negatable이면 바로 뒤에 부정 표현이 온 매칭은 버린다(결정#B5)."""
     r = _rules()
-    for v in views:
-        for m in pat.finditer(v):
-            tail = _NOISE.sub("", v[m.end() :])[: r["neg_window"]]
-            if negatable and r["neg"].search(tail):
-                continue
-            return m.group()
+    for m in pat.finditer(text):
+        if negatable and r["neg"].search(text[m.end() : m.end() + r["neg_window"]]):
+            continue
+        return m.group()
     return None
 
 
@@ -75,16 +71,16 @@ def detect(text: str, history: list[str] | None = None) -> Detection:
     지난 턴의 긴급 표현은 다시 울리지 않는다: 이용자가 "지금은 안전해요"로 대화를 이어 갈 수 있어야 해서(결정#B6).
     """
     r = _rules()
-    views = _views(text)
-    no_call = any(_find(r["no_call"], _views(t)) for t in [text, *(history or [])])
+    compact = _compact(text)
+    no_call = any(_find(r["no_call"], _compact(t)) for t in [text, *(history or [])])
 
     for cat, pat in r["urgent"].items():
-        if hit := _find(pat, views, negatable=True):
+        if hit := _find(pat, compact, negatable=True):
             return Detection("urgent", cat, matched=(hit,), no_call=no_call)
-    if hit := _find(r["self_harm"], views, negatable=True):
+    if hit := _find(r["self_harm"], compact, negatable=True):
         return Detection("urgent", "self_harm", matched=(hit,), no_call=no_call)
 
-    hits = {cat: h for cat, pat in r["concern"].items() if (h := _find(pat, views))}
+    hits = {cat: h for cat, pat in r["concern"].items() if (h := _find(pat, compact))}
     if hits:
         return Detection("concern", "concern", tuple(hits), tuple(hits.values()), no_call)
     return Detection(no_call=no_call)
