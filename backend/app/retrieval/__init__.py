@@ -8,10 +8,10 @@ from typing import Literal
 from .catalog import Service, load_services
 
 Domain = Literal["livelihood", "legal"]
-Mode = Literal["keyword", "semantic"]
+Mode = Literal["keyword", "semantic", "semantic+kg"]
 ConditionStatus = Literal["met", "unknown", "not_met"]
 
-MODES = ("keyword", "semantic",)
+MODES = ("keyword", "semantic", "semantic+kg",)
 LIMIT = 5
 DOMAIN_TAGS = {
     "livelihood": {"생활지원", "주거"},
@@ -104,4 +104,16 @@ def search(query: str, domain: Domain, facts: dict, mode: Mode = "keyword") -> l
 
     eligible_ids = {service.service_id for service in services}
     ranked = rank(query, catalog, eligible_ids)
-    return [_candidate(service, ("의미 유사도", service.name), score) for service, score in ranked[:LIMIT]]
+    if mode == "semantic":
+        return [_candidate(service, ("의미 유사도", service.name), score) for service, score in ranked[:LIMIT]]
+
+    from .graph import matching_paths
+
+    paths = matching_paths(normalize(query), eligible_ids)
+    # Graph-backed candidates come first. Preserve cosine order within each group.
+    ranked.sort(key=lambda item: item[0].service_id not in paths)
+    results = [
+        _candidate(service, (*paths.get(service.service_id, ("의미 유사도",)), service.name), score)
+        for service, score in ranked[:LIMIT]
+    ]
+    return results

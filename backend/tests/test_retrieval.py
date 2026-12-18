@@ -73,3 +73,49 @@ def test_semantic_index_order_and_mismatch(catalog, tmp_path, monkeypatch):
         conn.execute("UPDATE services SET name = '새로운 이름' WHERE service_id = '01'")
     with pytest.raises(ValueError, match="database or encoder"):
         search("월세", "livelihood", {}, "semantic")
+
+
+@pytest.fixture
+def graph_catalog(catalog, monkeypatch):
+    from app.retrieval import embeddings
+
+    with sqlite3.connect(catalog) as conn:
+        conn.executescript("""
+            CREATE TABLE kg_concept (concept_id TEXT, kind TEXT, label TEXT);
+            CREATE TABLE kg_edge (src TEXT, dst TEXT, rel TEXT, service_id TEXT);
+            INSERT INTO kg_concept VALUES
+                ('e', 'expression', '월세가 부담된다'),
+                ('m', 'meaning', '주거비 부담'),
+                ('n', 'need', '주거비 지원');
+            INSERT INTO kg_edge VALUES
+                ('e', 'm', 'means', NULL),
+                ('m', 'n', 'needs', NULL),
+                ('n', '02', 'supported_by', '02'),
+                ('n', '02', 'supported_by', '02'),
+                ('n', '05', 'supported_by', '05'),
+                ('n', 'missing', 'supported_by', 'missing'),
+                ('n', 'e', 'means', NULL);
+            CREATE TABLE support_condition (
+                service_id TEXT, cond_id TEXT, text TEXT, question TEXT, basis TEXT, is_income_asset INTEGER
+            );
+            INSERT INTO support_condition VALUES
+                ('02', 'a', '테스트 금액 조건', '금액이 얼마인가요?', 'team', 1),
+                ('02', 'b', '테스트 상태 조건', '해당 상태인가요?', 'team', 0),
+                ('02', 'c', '비교 규칙이 없는 조건', NULL, 'law_or_agency', 0);
+        """)
+    monkeypatch.setattr(
+        embeddings, "rank",
+        lambda query, services, ids: [(item, 1 / n) for n, item in enumerate(services, 1) if item.service_id in ids],
+    )
+    return catalog
+
+
+def test_graph_path_boosts_curated_matches_only(graph_catalog):
+    query = "이번 달 월세가 부담돼요"
+    semantic = search(query, "livelihood", {}, "semantic")
+    graph = search(query, "livelihood", {}, "semantic+kg")
+    assert [candidate.service_id for candidate in semantic] == ["01", "02", "03"]
+    assert [candidate.service_id for candidate in graph] == ["02", "01", "03"]
+    assert graph[0].reason_path == ("월세가 부담된다", "주거비 부담", "주거비 지원", "기초 주거 안내")
+    other = search("아무 표현도 안 맞아요", "livelihood", {}, "semantic+kg")
+    assert [candidate.service_id for candidate in other] == ["01", "02", "03"]
