@@ -1,5 +1,3 @@
-"""검수 원본과 실제 SQLite에서 조립되는 채팅 카드."""
-
 from contextlib import closing
 
 from app.chat_cards import assemble_cards

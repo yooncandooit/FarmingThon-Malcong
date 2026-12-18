@@ -1,5 +1,3 @@
-"""서버 카드 순서와 SQLite에서 채운 카드 본문을 결합한다."""
-
 import sqlite3
 from collections.abc import Iterable
 

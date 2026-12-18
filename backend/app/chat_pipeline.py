@@ -1,5 +1,3 @@
-"""한 턴의 위기 판정, 즉시 카드, 모델 보강을 SSE 이벤트로 만든다."""
-
 import asyncio
 import sqlite3
 import time
@@ -85,7 +83,6 @@ def find_candidates(text: str, domain: Domain, facts: dict) -> list[Candidate]:
     try:
         return search(text, domain, facts)
     except FileNotFoundError:
-        # 의미 검색 파일이 준비되기 전에도 기존 로컬 키워드 검색으로 안내한다.
         return search(text, domain, facts, mode="keyword")
 
 
@@ -119,7 +116,6 @@ def _set_document_state(state: ConvState, cards: list[Card]) -> ConvState:
 
 
 def _fallback_sentence(card: Card, no_call: bool) -> Card:
-    """첫 문장이 비면 고정 문장(결정#C12). 통화 불가 신호가 없으면 '전화하기 어렵다'를 넣지 않는다."""
     if isinstance(card, SafetyCard) and card.first_sentence is None:
         return card.model_copy(update={
             "first_sentence": first_sentence_fallback(no_call), "first_sentence_is_fallback": True,
@@ -210,8 +206,6 @@ async def chat_events(req: ChatRequest, metrics: ChatMetrics) -> AsyncIterator[C
     if not turn.force_fail:
         with metrics.measure("agents"):
             result = await run_agent(prepared, replace(detection, matched=()), turn)
-    # 일부 노드만 실패하면 run()이 이미 대체(고정 첫 문장·검색 후보)로 채웠으니 결과를 쓴다.
-    # LLM 호출이 하나도 성공하지 못했을 때만 '다시 시도' 상태로 보낸다.
     if turn.failures:
         metrics.error_code = next(iter(turn.failures))
     if result is None or not result.llm_ok:
