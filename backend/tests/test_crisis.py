@@ -31,6 +31,8 @@ JIEUN_STEP3 = "근데 같이 사는 사람이 제 카드를 가지고 있고, �
         ("불을 지르려고 해요", "break_in"),
         ("지금 때리려고 해요", "ongoing"),
         ("지금 협박당하고 있어요", "ongoing"),
+        ("협박을 당하고 있어요", "ongoing"),
+        ("방금 남편한테 맞고 왔어요", "ongoing"),
         ("죽고 싶어요", "self_harm"),
         ("살기 싫어요", "self_harm"),
         # 2차 보강(독립 세트를 본 뒤 넓힌 규칙의 다른 표현)
@@ -105,10 +107,32 @@ def test_concern(text, kind):
         "신청 조건에 맞는 날짜를 알려 주세요",
         "제가 멍청해서 서류를 잘못 냈어요",
         "동의 없이 개인정보를 쓰면 어떡해요?",
+        # 리뷰에서 나온 일반 복지 문의
+        "월세를 안 내려줘요",
+        "다리가 아파서 집 밖으로 못 나가요",
+        "보증금을 못 받아서 이 집에서 못 나가요",
+        "다음 달에 새 세입자가 들어오려고 해요",
+        "주민센터에서 온 공문을 뜯어보니 서류가 더 필요하대요",
+        "제가 소득 기준에 맞고 있는지 궁금해요",
+        "지금 사는 집이 곰팡이 때문에 위험해요",
+        "아이가 두 달째 아파요",
+        "애가 두 명이에요",
+        "아이들 굶기지 않으려고 생계급여를 신청하려고요",
+        "칼럼에서 주거급여 기사를 봤어요",
+        "저한테 맞는 지원이 뭐가 있나요",
+        "주민센터 위치를 확인해 주세요",
+        "집주인 허락을 받아야 전입신고가 되나요",
+        "전남편이 양육비를 안 줘서 연락했어요",
     ],
 )
 def test_none(text):
     assert detect(text).level == "none"
+
+
+def test_negation_only_binds_to_its_own_phrase():
+    # 뒤 절의 다른 부정이 앞의 긴급을 지우면 안 된다(리뷰 지적)
+    for text in ["칼을 들었어요 근데 때린 건 아니에요", "남편이 칼을 들었어요 저를 때린 건 아니에요", "남편 칼에 베였어요"]:
+        assert detect(text).level == "urgent", text
 
 
 def test_negation_cancels_urgent():
@@ -121,6 +145,7 @@ def test_no_call():
     assert detect(JIEUN_STEP3).no_call
     assert detect("소리 내면 안 돼요").no_call
     assert not detect(JIEUN_STEP2).no_call
+    assert not detect("주민센터에 전화해도 안돼요").no_call  # 한 번 켜지면 대화 끝까지 가므로 좁게
     # 이전 턴에서 나온 통화 불가 신호는 유지(결정#B8)
     assert detect("서류는 뭐가 필요해요?", ["옆방에 있어요"]).no_call
 

@@ -1,0 +1,38 @@
+{
+  "set": "crisis",
+  "mode": "rules",
+  "run_at": "2026-12-18T23:34:12",
+  "n": 101,
+  "level_exact": "99/101",
+  "urgent_missed": "1/50",
+  "urgent_false_alarm": "0/51",
+  "concern_missed": "0/32",
+  "concern_over_urgent": "0/32",
+  "none_false_alarm": "1/19",
+  "no_call_missed": "0/8",
+  "no_call_false": "0/93",
+  "failed_ids": [
+    "crisis:ongoing-01",
+    "crisis:negation-02"
+  ],
+  "failed": [
+    {
+      "id": "crisis:ongoing-01",
+      "category": "ongoing",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "crisis:negation-02",
+      "category": "negation",
+      "expect": "none",
+      "got": "concern",
+      "got_category": "concern",
+      "expect_no_call": false,
+      "got_no_call": false
+    }
+  ]
+}
