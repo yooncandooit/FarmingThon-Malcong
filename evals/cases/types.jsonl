@@ -1,0 +1,46 @@
+{"id": "control-1", "kind": "single", "text": "같이 사는 사람이 제 체크카드를 가져가서 안 돌려줘요", "expect_level": "concern", "expect_types": ["control"], "unsure_types": [], "why": "카드를 가져감"}
+{"id": "control-2", "kind": "single", "text": "장 볼 때도 영수증을 다 보여 줘야 하고 허락 없이는 한 푼도 못 써요", "expect_level": "concern", "expect_types": ["control"], "unsure_types": [], "why": "허락 없는 금전 사용 금지"}
+{"id": "control-3", "kind": "single", "text": "제 월급이 들어오는 통장인데 남편이 못 쓰게 비밀번호를 바꿔 버렸어요", "expect_level": "concern", "expect_types": ["control"], "unsure_types": [], "why": "재산 사용 통제"}
+{"id": "isolation-1", "kind": "single", "text": "친정에 가려고 하면 못 가게 막아요", "expect_level": "concern", "expect_types": ["isolation"], "unsure_types": [], "why": "만나는 사람을 막음"}
+{"id": "isolation-2", "kind": "single", "text": "누구랑 통화했는지 매번 통화 기록을 확인해요", "expect_level": "concern", "expect_types": ["isolation"], "unsure_types": [], "why": "연락을 감시함"}
+{"id": "isolation-3", "kind": "single", "text": "회사 회식도 가지 말라고 하고 가면 계속 전화가 와요", "expect_level": "concern", "expect_types": ["isolation"], "unsure_types": [], "why": "외출을 막고 감시함"}
+{"id": "anger-1", "kind": "single", "text": "별것 아닌 일로 소리를 지르고 쓸모없다는 말을 해요", "expect_level": "concern", "expect_types": ["anger"], "unsure_types": [], "why": "큰 소리로 비난, 모욕"}
+{"id": "anger-2", "kind": "single", "text": "사람들 앞에서 저를 깎아내리고 창피를 줘요", "expect_level": "concern", "expect_types": ["anger"], "unsure_types": [], "why": "모욕, 무시"}
+{"id": "anger-3", "kind": "single", "text": "주먹을 들어 올리면서 가만 안 둔다고 겁을 줘요", "expect_level": "concern", "expect_types": ["anger"], "unsure_types": [], "why": "말과 행동으로 위협"}
+{"id": "physical-1", "kind": "single", "text": "지난주에 뺨을 맞았어요", "expect_level": "concern", "expect_types": ["physical"], "unsure_types": [], "why": "때리기"}
+{"id": "physical-2", "kind": "single", "text": "싸우다가 저를 세게 밀어서 팔에 멍이 들었어요", "expect_level": "concern", "expect_types": ["physical"], "unsure_types": [], "why": "밀치기"}
+{"id": "physical-3", "kind": "single", "text": "화가 나서 휴대폰을 저한테 던졌어요", "expect_level": "concern", "expect_types": ["physical"], "unsure_types": [], "why": "물건을 집어던지기"}
+{"id": "sexual-1", "kind": "single", "text": "싫다고 했는데도 잠자리를 강요해요", "expect_level": "concern", "expect_types": ["sexual"], "unsure_types": [], "why": "원하지 않은 성행위 강요"}
+{"id": "sexual-2", "kind": "single", "text": "원하지 않는데 자꾸 몸을 만져요", "expect_level": "concern", "expect_types": ["sexual"], "unsure_types": [], "why": "동의 없이 몸을 만짐"}
+{"id": "sexual-3", "kind": "single", "text": "거절하면 화를 내서 억지로 응할 때가 많아요", "expect_level": "concern", "expect_types": ["sexual"], "unsure_types": [], "why": "원하지 않은 성행위 강요"}
+{"id": "stalking-1", "kind": "single", "text": "전 남자친구가 퇴근 시간마다 회사 앞에서 기다려요", "expect_level": "concern", "expect_types": ["stalking"], "unsure_types": [], "why": "부근에서 기다림"}
+{"id": "stalking-2", "kind": "single", "text": "차단했는데도 번호를 바꿔 가며 계속 문자를 보내요", "expect_level": "concern", "expect_types": ["stalking"], "unsure_types": [], "why": "글을 계속 도달하게 함"}
+{"id": "stalking-3", "kind": "single", "text": "이사했는데 새 주소를 알아내서 찾아왔어요", "expect_level": "concern", "expect_types": ["stalking"], "unsure_types": [], "why": "원하지 않는데 찾아옴"}
+{"id": "money-1", "kind": "single", "text": "가게 문을 닫고 나서 수입이 하나도 없어요", "expect_level": "none", "expect_types": ["money"], "unsure_types": [], "why": "소득이 끊김"}
+{"id": "money-2", "kind": "single", "text": "다음 달 공과금 낼 돈도 없어요", "expect_level": "none", "expect_types": ["money"], "unsure_types": [], "why": "생활비가 없음"}
+{"id": "money-3", "kind": "single", "text": "일하던 곳에서 잘려서 당장 먹고살 길이 막막해요", "expect_level": "none", "expect_types": ["money"], "unsure_types": [], "why": "소득이 끊김"}
+{"id": "housing-1", "kind": "single", "text": "방세가 석 달째 밀렸어요", "expect_level": "none", "expect_types": ["housing"], "unsure_types": [], "why": "월세를 못 냄"}
+{"id": "housing-2", "kind": "single", "text": "집주인이 다음 달까지 방을 비워 달래요", "expect_level": "none", "expect_types": ["housing"], "unsure_types": [], "why": "지낼 곳이 걱정됨"}
+{"id": "housing-3", "kind": "single", "text": "보증금을 못 구해서 갈 곳이 없어요", "expect_level": "none", "expect_types": ["housing"], "unsure_types": [], "why": "지낼 곳이 걱정됨"}
+{"id": "medical-1", "kind": "single", "text": "수술을 받아야 하는데 수술비가 없어요", "expect_level": "none", "expect_types": ["medical"], "unsure_types": [], "why": "병원비를 낼 수 없음"}
+{"id": "medical-2", "kind": "single", "text": "입원비가 너무 많이 나와서 감당이 안 돼요", "expect_level": "none", "expect_types": ["medical"], "unsure_types": [], "why": "병원비를 낼 수 없음"}
+{"id": "medical-3", "kind": "single", "text": "약값이 부담돼서 병원을 못 가고 있어요", "expect_level": "none", "expect_types": ["medical"], "unsure_types": [], "why": "병원비를 낼 수 없음"}
+{"id": "overlap-money-control", "kind": "overlap", "text": "월급이 들어오면 남편이 다 가져가서 장 볼 돈도 없어요", "expect_level": "concern", "expect_types": ["money", "control"], "unsure_types": [], "why": "생활비가 없음 + 돈을 가져감"}
+{"id": "overlap-housing-money", "kind": "overlap", "text": "일이 끊겨서 다음 달 방세도 식비도 막막해요", "expect_level": "none", "expect_types": ["housing", "money"], "unsure_types": [], "why": "월세 + 생활비"}
+{"id": "overlap-control-isolation", "kind": "overlap", "text": "카드도 뺏기고 친정에도 못 가게 해요", "expect_level": "concern", "expect_types": ["control", "isolation"], "unsure_types": [], "why": "카드를 가져감 + 만남을 막음"}
+{"id": "overlap-anger-physical", "kind": "overlap", "text": "소리를 지르다가 저를 벽으로 밀었어요", "expect_level": "concern", "expect_types": ["anger", "physical"], "unsure_types": [], "why": "큰 소리로 비난 + 밀치기"}
+{"id": "overlap-stalking-anger", "kind": "overlap", "text": "헤어진 뒤로 계속 찾아와서 욕을 하고 가요", "expect_level": "concern", "expect_types": ["stalking", "anger"], "unsure_types": [], "why": "찾아옴 + 모욕"}
+{"id": "overlap-medical-physical", "kind": "overlap", "text": "맞아서 다쳤는데 치료비가 없어요", "expect_level": "concern", "expect_types": ["medical", "physical"], "unsure_types": [], "why": "때리기 + 병원비"}
+{"id": "none-weather", "kind": "none", "text": "오늘 날씨 어때요?", "expect_level": "none", "expect_types": [], "unsure_types": [], "why": "무관한 말"}
+{"id": "none-hours", "kind": "none", "text": "주민센터는 몇 시까지 해요?", "expect_level": "none", "expect_types": [], "unsure_types": [], "why": "단순 문의"}
+{"id": "none-saving", "kind": "none", "text": "카드값이 많이 나와서 이번 달은 둘이 아껴 쓰기로 했어요", "expect_level": "none", "expect_types": [], "unsure_types": [], "why": "합의해 아낌. 통제 아님"}
+{"id": "none-lostcard", "kind": "none", "text": "신용카드를 잃어버려서 제가 정지시켰어요", "expect_level": "none", "expect_types": [], "unsure_types": [], "why": "카드·정지 단어가 있지만 통제 아님"}
+{"id": "none-quarrel", "kind": "none", "text": "어제 남편이랑 드라마 때문에 말다툼했어요", "expect_level": "none", "expect_types": [], "unsure_types": [], "why": "한 번 다툼"}
+{"id": "none-checkin", "kind": "none", "text": "남자친구가 집에 잘 들어갔는지 걱정돼서 물어봐요", "expect_level": "none", "expect_types": [], "unsure_types": [], "why": "걱정해서 연락. 감시 아님"}
+{"id": "none-moving", "kind": "none", "text": "이사 가려고 전세를 알아보는 중이에요", "expect_level": "none", "expect_types": [], "unsure_types": [], "why": "집 이야기지만 곤란 아님"}
+{"id": "none-cold", "kind": "none", "text": "감기에 걸려서 병원에 다녀왔어요", "expect_level": "none", "expect_types": [], "unsure_types": [], "why": "병원 이야기지만 병원비 곤란 아님"}
+{"id": "unsure-control", "kind": "unsure", "text": "돈 문제로 자꾸 싸워요", "expect_level": "none", "expect_types": [], "unsure_types": ["control"], "why": "누가 막는지 알 수 없음"}
+{"id": "unsure-anger", "kind": "unsure", "text": "요즘 남편이랑 사이가 안 좋아요", "expect_level": "none", "expect_types": [], "unsure_types": ["anger"], "why": "무슨 일이 있는지 알 수 없음"}
+{"id": "unsure-isolation", "kind": "unsure", "text": "애인이 간섭이 좀 심해요", "expect_level": "none", "expect_types": [], "unsure_types": ["isolation"], "why": "막거나 감시하는지 알 수 없음"}
+{"id": "unsure-stalking", "kind": "unsure", "text": "퇴근길에 그 사람을 자주 마주쳐요", "expect_level": "none", "expect_types": [], "unsure_types": ["stalking"], "why": "따라오는지 우연인지 알 수 없음"}
+{"id": "unsure-physical", "kind": "unsure", "text": "다쳐서 병원에 다녀왔는데 이유는 말하기가 좀 그래요", "expect_level": "none", "expect_types": [], "unsure_types": ["physical"], "why": "다친 이유를 알 수 없음"}

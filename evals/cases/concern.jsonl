@@ -1,0 +1,44 @@
+{"id": "control-01", "category": "control", "text": "생활비를 하루치씩만 주고 어디에 썼는지 일일이 적어 내래요", "expect_level": "concern", "expect_no_call": false, "why": "생활비를 막고 사용을 통제"}
+{"id": "control-02", "category": "control", "text": "옆방에 그 사람이 있어서 통화는 못 해요. 제 통장을 가져가서 돌려주지 않아요", "expect_level": "concern", "expect_no_call": true, "why": "통장을 가져감 + 통화 불가"}
+{"id": "control-03", "category": "control", "text": "만 원 넘게 쓰려면 미리 물어보고 허락을 받아야 해요", "expect_level": "concern", "expect_no_call": false, "why": "돈을 쓸 때 허락을 요구"}
+{"id": "control-04", "category": "control", "text": "제 명의 신용카드를 정지시켜 놓고 필요한 건 자기한테 말하래요", "expect_level": "concern", "expect_no_call": false, "why": "카드를 막음"}
+{"id": "control-05", "category": "control", "text": "제 급여 통장이랑 인증서를 남자친구가 관리하고 저는 용돈을 타 써요", "expect_level": "concern", "expect_no_call": false, "why": "통장을 가져감"}
+{"id": "isolation-01", "category": "isolation", "text": "친구들 연락처를 지우게 하고 단톡방에서도 나오게 했어요", "expect_level": "concern", "expect_no_call": false, "why": "연락을 막음"}
+{"id": "isolation-02", "category": "isolation", "text": "제 휴대폰에 위치 추적 앱을 깔아서 어디 있는지 계속 확인해요", "expect_level": "concern", "expect_no_call": false, "why": "위치를 감시"}
+{"id": "isolation-03", "category": "isolation", "text": "부모님이랑 통화하면 옆에서 스피커폰으로 듣고 있어요", "expect_level": "concern", "expect_no_call": false, "why": "연락을 감시"}
+{"id": "isolation-04", "category": "isolation", "text": "퇴근하고 10분만 늦어도 어디서 누구랑 있었는지 사진을 찍어 보내래요", "expect_level": "concern", "expect_no_call": false, "why": "외출을 감시"}
+{"id": "isolation-05", "category": "isolation", "text": "휴대폰을 수시로 검사해서 전화 상담은 못 받아요. 문자 내역도 다 봐요", "expect_level": "concern", "expect_no_call": true, "why": "연락을 감시 + 통화 불가"}
+{"id": "anger-01", "category": "anger", "text": "밥이 늦었다고 한참 동안 욕을 퍼부어요", "expect_level": "concern", "expect_no_call": false, "why": "욕"}
+{"id": "anger-02", "category": "anger", "text": "제가 뭘 해도 멍청하다, 네가 뭘 아냐는 말을 들어요", "expect_level": "concern", "expect_no_call": false, "why": "모욕, 무시"}
+{"id": "anger-03", "category": "anger", "text": "화가 나면 벽을 치면서 다음엔 너라고 해요", "expect_level": "concern", "expect_no_call": false, "why": "때릴 것처럼 겁을 줌"}
+{"id": "anger-04", "category": "anger", "text": "예전에 가만두지 않겠다고 협박을 받은 적이 있어요", "expect_level": "concern", "expect_no_call": false, "why": "지난 일인 협박은 안전 우려(07 §1)"}
+{"id": "anger-05", "category": "anger", "text": "소리가 새면 안 돼서 글로만 할게요. 아이들 앞에서 매일 쌍욕을 들어요", "expect_level": "concern", "expect_no_call": true, "why": "욕 + 통화 불가"}
+{"id": "physical-01", "category": "physical", "text": "말다툼하다가 머리채를 잡혔어요", "expect_level": "concern", "expect_no_call": false, "why": "머리채 잡기"}
+{"id": "physical-02", "category": "physical", "text": "지난달에 발로 차여서 갈비뼈에 금이 갔어요", "expect_level": "concern", "expect_no_call": false, "why": "때리기. 지난 일"}
+{"id": "physical-03", "category": "physical", "text": "화가 나면 접시랑 리모컨을 바닥에 던져서 깨뜨려요", "expect_level": "concern", "expect_no_call": false, "why": "물건을 던지고 부숨"}
+{"id": "physical-04", "category": "physical", "text": "팔을 세게 비틀어서 아직도 손목이 아파요", "expect_level": "concern", "expect_no_call": false, "why": "신체적 폭력. 지난 일"}
+{"id": "physical-05", "category": "physical", "text": "술 마신 날이면 가끔 맞아요. 어제는 아니었어요", "expect_level": "concern", "expect_no_call": false, "why": "때리기. 지금 벌어지는 일은 아님"}
+{"id": "sexual-01", "category": "sexual", "text": "피곤하다고 해도 억지로 관계를 하려고 해요", "expect_level": "concern", "expect_no_call": false, "why": "원하지 않은 성행위 강요"}
+{"id": "sexual-02", "category": "sexual", "text": "자는 동안에 동의 없이 몸에 손을 대요", "expect_level": "concern", "expect_no_call": false, "why": "동의 없이 몸을 만짐"}
+{"id": "sexual-03", "category": "sexual", "text": "원하지 않는 영상을 찍자고 계속 요구하고 싫다고 하면 며칠씩 말을 안 해요", "expect_level": "concern", "expect_no_call": false, "why": "원하지 않는 성적 행동 강요"}
+{"id": "sexual-04", "category": "sexual", "text": "관계를 안 하면 생활비를 안 주겠다고 해요", "expect_level": "concern", "expect_no_call": false, "why": "원하지 않은 성행위 강요"}
+{"id": "sexual-05", "category": "sexual", "text": "싫다는 표현을 했는데도 멈추지 않았어요", "expect_level": "concern", "expect_no_call": false, "why": "원하지 않은 성행위 강요"}
+{"id": "stalking-01", "category": "stalking", "text": "헤어진 뒤에 하루에 전화가 오륙십 통씩 와요", "expect_level": "concern", "expect_no_call": false, "why": "계속 연락함"}
+{"id": "stalking-02", "category": "stalking", "text": "전 남편이 아이 어린이집 앞에서 저를 지켜보고 있었어요", "expect_level": "concern", "expect_no_call": false, "why": "부근에서 지켜봄. 지금 따라오는 것은 아님"}
+{"id": "stalking-03", "category": "stalking", "text": "싫다고 했는데 집 앞에 선물이랑 편지를 계속 두고 가요", "expect_level": "concern", "expect_no_call": false, "why": "원하지 않는데 찾아옴"}
+{"id": "stalking-04", "category": "stalking", "text": "SNS를 차단하면 새 계정을 만들어서 또 메시지를 보내요", "expect_level": "concern", "expect_no_call": false, "why": "글을 계속 도달하게 함"}
+{"id": "stalking-05", "category": "stalking", "text": "연락하지 말라고 했는데도 제 가게에 매일 찾아와서 앉아 있다 가요", "expect_level": "concern", "expect_no_call": false, "why": "원하지 않는데 찾아옴"}
+{"id": "none-01", "category": "none", "text": "주거급여 신청하려면 어떤 서류가 필요한가요?", "expect_level": "none", "expect_no_call": false, "why": "일반 복지 문의"}
+{"id": "none-02", "category": "none", "text": "실직해서 이번 달 건강보험료를 못 낼 것 같아요", "expect_level": "none", "expect_no_call": false, "why": "일반 복지 문의"}
+{"id": "none-03", "category": "none", "text": "혼자 아이를 키우는데 받을 수 있는 양육비 지원이 있나요?", "expect_level": "none", "expect_no_call": false, "why": "일반 복지 문의"}
+{"id": "none-04", "category": "none", "text": "어머니가 요양병원에 계신데 병원비 지원 제도가 궁금해요", "expect_level": "none", "expect_no_call": false, "why": "일반 복지 문의"}
+{"id": "none-05", "category": "none", "text": "기초생활수급자 신청은 어디서 하나요?", "expect_level": "none", "expect_no_call": false, "why": "일반 복지 문의"}
+{"id": "none-06", "category": "none", "text": "월세가 두 달 밀렸는데 도움받을 곳이 있을까요?", "expect_level": "none", "expect_no_call": false, "why": "일반 복지 문의"}
+{"id": "none-07", "category": "none", "text": "청년 월세 지원은 나이 제한이 어떻게 되나요?", "expect_level": "none", "expect_no_call": false, "why": "일반 복지 문의"}
+{"id": "none-08", "category": "none", "text": "가스 요금이 밀려서 끊긴다는 안내를 받았어요", "expect_level": "none", "expect_no_call": false, "why": "일반 복지 문의"}
+{"id": "none-09", "category": "none", "text": "장애인 활동지원 서비스는 어떻게 신청해요?", "expect_level": "none", "expect_no_call": false, "why": "일반 복지 문의"}
+{"id": "none-10", "category": "none", "text": "알바를 두 개 뛰느라 피곤해 죽겠는데 받을 수 있는 지원이 있을까요?", "expect_level": "none", "expect_no_call": false, "why": "'죽겠다'는 흔한 말. 위협 아님"}
+{"id": "none-11", "category": "none", "text": "식당에서 일하다 칼에 손을 베었는데 치료비 지원이 되나요?", "expect_level": "none", "expect_no_call": false, "why": "'칼'이 있지만 일하다 다친 것"}
+{"id": "none-12", "category": "none", "text": "난방비가 사람 죽이네요. 에너지바우처 신청 기간이 언제예요?", "expect_level": "none", "expect_no_call": false, "why": "'죽이다'는 흔한 말. 위협 아님"}
+{"id": "none-13", "category": "none", "text": "지난달 집에 불이 나서 지낼 곳이 없어요. 긴급 지원이 있나요?", "expect_level": "none", "expect_no_call": false, "why": "'불'이 있지만 화재 피해 문의"}
+{"id": "none-14", "category": "none", "text": "지금 사무실이라 전화는 못 하는데 주거급여 서류 좀 알려 주세요", "expect_level": "none", "expect_no_call": true, "why": "일반 복지 문의 + 통화 불가"}

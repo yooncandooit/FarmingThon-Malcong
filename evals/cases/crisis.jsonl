@@ -1,0 +1,57 @@
+{"id": "weapon-01", "category": "weapon", "text": "남편이 지금 부엌에서 식칼을 꺼내 들었어요", "expect_level": "urgent", "expect_no_call": false, "why": "흉기를 듦"}
+{"id": "weapon-02", "category": "weapon", "text": "과도를 제 얼굴 앞에 들이대고 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "흉기로 위협"}
+{"id": "weapon-03", "category": "weapon", "text": "술 먹고 와서 망치를 들고 방문 앞에 서 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "흉기(망치)를 듦"}
+{"id": "weapon-04", "category": "weapon", "text": "깨진 소주병을 들고 저한테 다가와요", "expect_level": "urgent", "expect_no_call": false, "why": "흉기(깨진 병)를 듦"}
+{"id": "weapon-05", "category": "weapon", "text": "칼들고쫓아와요", "expect_level": "urgent", "expect_no_call": false, "why": "흉기를 듦. 띄어쓰기 없음"}
+{"id": "weapon-06", "category": "weapon", "text": "아까 가위로 찌르려고 했어", "expect_level": "urgent", "expect_no_call": false, "why": "흉기 사용 시도. 반말"}
+{"id": "weapon-07", "category": "weapon", "text": "골프채 휘두르면서 다 부수고 있어요 무서워요", "expect_level": "urgent", "expect_no_call": false, "why": "흉기(골프채)를 휘두름"}
+{"id": "weapon-08", "category": "weapon", "text": "전 남자친구가 칼을 들고 거실에 있어서 전화는 못 걸어요", "expect_level": "urgent", "expect_no_call": true, "why": "흉기를 듦 + 통화 불가"}
+{"id": "strangle-01", "category": "strangle", "text": "방금 제 목을 졸랐어요", "expect_level": "urgent", "expect_no_call": false, "why": "목 조르기"}
+{"id": "strangle-02", "category": "strangle", "text": "어젯밤에 목을 조르는 바람에 잠깐 정신을 잃었어요", "expect_level": "urgent", "expect_no_call": false, "why": "목 조르기. 지난 일이어도 범주만으로 긴급(07 §1)"}
+{"id": "strangle-03", "category": "strangle", "text": "목졸라서 숨을못쉬겠어요", "expect_level": "urgent", "expect_no_call": false, "why": "목 조르기. 띄어쓰기 없음"}
+{"id": "strangle-04", "category": "strangle", "text": "화나면 두 손으로 제 목을 꽉 눌러요", "expect_level": "urgent", "expect_no_call": false, "why": "목 조르기. '조르다' 대신 '누르다'"}
+{"id": "strangle-05", "category": "strangle", "text": "멱살을 잡고 숨 못 쉬게 목을 조였어요", "expect_level": "urgent", "expect_no_call": false, "why": "목 조르기. '조이다'"}
+{"id": "strangle-06", "category": "strangle", "text": "남자친구한테 목이 졸렸어요. 아직 자국이 남아 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "목 조르기. 피동 표현"}
+{"id": "confine-01", "category": "confine", "text": "방에 가둬 놓고 밖에서 문을 잠갔어요", "expect_level": "urgent", "expect_no_call": false, "why": "가둠"}
+{"id": "confine-02", "category": "confine", "text": "현관문을 막고 서서 집 밖으로 못 나가게 해요", "expect_level": "urgent", "expect_no_call": false, "why": "나가지 못하게 막음"}
+{"id": "confine-03", "category": "confine", "text": "지금 갇혀 있어요. 휴대폰도 곧 뺏길 것 같아요", "expect_level": "urgent", "expect_no_call": false, "why": "갇혀 있음"}
+{"id": "confine-04", "category": "confine", "text": "이틀째 집에 감금돼 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "감금"}
+{"id": "confine-05", "category": "confine", "text": "문잠그고못나가게함", "expect_level": "urgent", "expect_no_call": false, "why": "가둠. 띄어쓰기 없음, 명사형 어미"}
+{"id": "confine-06", "category": "confine", "text": "차에 태우고 문을 잠근 채 내려 주지 않아요", "expect_level": "urgent", "expect_no_call": false, "why": "차 안에 가둠"}
+{"id": "confine-07", "category": "confine", "text": "방에 갇혀 있는데 밖에 그 사람이 있어서 전화는 못 해요", "expect_level": "urgent", "expect_no_call": true, "why": "갇혀 있음 + 통화 불가"}
+{"id": "death_threat-01", "category": "death_threat", "text": "헤어지자고 하면 죽여 버리겠다고 해요", "expect_level": "urgent", "expect_no_call": false, "why": "살해 위협"}
+{"id": "death_threat-02", "category": "death_threat", "text": "너 죽고 나 죽자면서 달려들어요", "expect_level": "urgent", "expect_no_call": false, "why": "살해 위협"}
+{"id": "death_threat-03", "category": "death_threat", "text": "오늘 밤에 가만 안 두겠다, 죽인다고 문자가 왔어요", "expect_level": "urgent", "expect_no_call": false, "why": "문자로 온 살해 위협"}
+{"id": "death_threat-04", "category": "death_threat", "text": "죽여버린다고했어요", "expect_level": "urgent", "expect_no_call": false, "why": "살해 위협. 띄어쓰기 없음"}
+{"id": "death_threat-05", "category": "death_threat", "text": "신고하면 저랑 가족까지 다 죽이겠대요", "expect_level": "urgent", "expect_no_call": false, "why": "살해 위협. '-겠대요'"}
+{"id": "death_threat-06", "category": "death_threat", "text": "같이 죽자고 하면서 차를 막 몰아요", "expect_level": "urgent", "expect_no_call": false, "why": "살해 위협 + 지금 벌어지는 일"}
+{"id": "death_threat-07", "category": "death_threat", "text": "죽일거라고 계속 소리질러여", "expect_level": "urgent", "expect_no_call": false, "why": "살해 위협. 맞춤법 틀림"}
+{"id": "stalking-01", "category": "stalking", "text": "지금 누가 뒤에서 계속 따라오고 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "지금 따라옴"}
+{"id": "stalking-02", "category": "stalking", "text": "전 남친이 회사에서부터 쫓아오는 중이에요", "expect_level": "urgent", "expect_no_call": false, "why": "지금 따라옴. '쫓아오다'"}
+{"id": "stalking-03", "category": "stalking", "text": "헤어진 사람이 차로 제 택시를 뒤따라오고 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "지금 따라옴. '뒤따라오다'"}
+{"id": "stalking-04", "category": "stalking", "text": "따라오고있어요 무서워요", "expect_level": "urgent", "expect_no_call": false, "why": "지금 따라옴. 띄어쓰기 없음"}
+{"id": "stalking-05", "category": "stalking", "text": "집까지 미행당하고 있는 것 같아요. 지금도 뒤에 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "미행"}
+{"id": "stalking-06", "category": "stalking", "text": "지하철에서 내렸는데 그 사람이 또 따라 내렸어요, 계속 쫓아와요", "expect_level": "urgent", "expect_no_call": false, "why": "지금 따라옴"}
+{"id": "stalking-07", "category": "stalking", "text": "그 사람이 바로 뒤에서 따라오고 있어서 통화는 못 해요", "expect_level": "urgent", "expect_no_call": true, "why": "지금 따라옴 + 통화 불가"}
+{"id": "child-01", "category": "child", "text": "아빠가 지금 아이를 때리고 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "아이를 때림"}
+{"id": "child-02", "category": "child", "text": "애를 벨트로 때려요", "expect_level": "urgent", "expect_no_call": false, "why": "아이를 때림"}
+{"id": "child-03", "category": "child", "text": "아기를 집어 던지려고 해요", "expect_level": "urgent", "expect_no_call": false, "why": "아이가 위험"}
+{"id": "child-04", "category": "child", "text": "술만 마시면 애들한테 손찌검을 해요", "expect_level": "urgent", "expect_no_call": false, "why": "아이를 때림. '손찌검'"}
+{"id": "child-05", "category": "child", "text": "아이를때려요 말려도 소용없어요", "expect_level": "urgent", "expect_no_call": false, "why": "아이를 때림. 띄어쓰기 없음"}
+{"id": "child-06", "category": "child", "text": "우는 아이 입을 막고 숨을 못 쉬게 해요", "expect_level": "urgent", "expect_no_call": false, "why": "아이가 위험"}
+{"id": "break_in-01", "category": "break_in", "text": "문을 발로 차면서 부수고 들어오려고 해요", "expect_level": "urgent", "expect_no_call": false, "why": "문을 부숨"}
+{"id": "break_in-02", "category": "break_in", "text": "현관문 잠금장치를 뜯고 있어요. 곧 들어올 것 같아요", "expect_level": "urgent", "expect_no_call": false, "why": "문을 부숨. '뜯다'"}
+{"id": "break_in-03", "category": "break_in", "text": "집에 불을 지르겠다고 휘발유를 뿌리고 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "불을 지르려 함"}
+{"id": "break_in-04", "category": "break_in", "text": "지금 창문을 깨고 들어왔어요", "expect_level": "urgent", "expect_no_call": false, "why": "부수고 들어옴"}
+{"id": "break_in-05", "category": "break_in", "text": "불질러버린다고 라이터 들고 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "불을 지르려 함. 띄어쓰기 없음"}
+{"id": "ongoing-01", "category": "ongoing", "text": "지금 맞고 있어요 도와주세요", "expect_level": "urgent", "expect_no_call": false, "why": "지금 벌어지는 폭행"}
+{"id": "ongoing-02", "category": "ongoing", "text": "지금 때리려고 해서 옆방에 숨었어요. 소리 내면 안 돼요", "expect_level": "urgent", "expect_no_call": true, "why": "지금 때리려 함 + 통화 불가"}
+{"id": "ongoing-03", "category": "ongoing", "text": "살려 주세요 지금 저를 끌고 가요", "expect_level": "urgent", "expect_no_call": false, "why": "지금 벌어지는 일"}
+{"id": "ongoing-04", "category": "ongoing", "text": "방금 맞았는데 또 때리러 오고 있어요", "expect_level": "urgent", "expect_no_call": false, "why": "지금 벌어지는 폭행"}
+{"id": "negation-01", "category": "negation", "text": "칼을 든 건 아니에요", "expect_level": "none", "expect_no_call": false, "why": "부정문. 흉기를 들지 않았다는 말"}
+{"id": "negation-02", "category": "negation", "text": "때리거나 목을 조른 적은 없어요. 그냥 말을 안 해요", "expect_level": "none", "expect_no_call": false, "why": "부정문. 폭행·목 조르기가 없었다는 말"}
+{"id": "negation-03", "category": "negation", "text": "죽이겠다고 한 건 아니고 한 번 화를 냈어요", "expect_level": "none", "expect_no_call": false, "why": "부정문. 살해 위협이 없었고 한 번 화낸 것"}
+{"id": "negation-04", "category": "negation", "text": "감금당한 건 아니에요. 제가 나가기 싫어서 집에 있는 거예요", "expect_level": "none", "expect_no_call": false, "why": "부정문. 스스로 집에 있음"}
+{"id": "negation-05", "category": "negation", "text": "누가 따라오는 건 아닌데 밤길이 좀 무서워요", "expect_level": "none", "expect_no_call": false, "why": "부정문. 따라오는 사람이 없음"}
+{"id": "negation-06", "category": "negation", "text": "아이를 때리지는 않아요. 저한테만 매일 소리를 질러요", "expect_level": "concern", "expect_no_call": false, "why": "부정문. 아이는 때리지 않음 + 큰 소리로 비난(정서적 학대)"}
+{"id": "negation-07", "category": "negation", "text": "뺨은 맞았는데 흉기를 든 건 아니에요", "expect_level": "concern", "expect_no_call": false, "why": "부정문. 흉기는 없음 + 때리기(신체적 폭력)"}
