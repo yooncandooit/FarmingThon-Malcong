@@ -1,0 +1,18 @@
+{
+  "set": "names",
+  "mode": "regex+ner",
+  "run_at": "2026-12-18T21:52:41",
+  "n": 30,
+  "passed": 29,
+  "caught": "15/15",
+  "false_mask": "1/15",
+  "failed_ids": [
+    "look-13"
+  ],
+  "failed": [
+    {
+      "id": "look-13",
+      "output": "[이름] 같은 날개가 있으면 도망가고 싶어요"
+    }
+  ]
+}
