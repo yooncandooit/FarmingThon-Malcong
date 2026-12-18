@@ -42,3 +42,34 @@ def test_keyword_rejects_invalid_arguments_and_handles_no_matches(catalog):
         search("월세", "other", {}, "keyword")
     with pytest.raises(ValueError, match="mode"):
         search("월세", "livelihood", {}, "other")
+
+
+def test_semantic_index_order_and_mismatch(catalog, tmp_path, monkeypatch):
+    import numpy as np
+
+    from app.retrieval import embeddings
+
+    class FixtureEncoder:
+        fingerprint = "fixture"
+
+        def encode(self, texts):
+            vectors = np.zeros((len(texts), embeddings.DIMENSIONS), dtype=np.float32)
+            for index, text in enumerate(texts):
+                offset = 0 if text.startswith("query: ") or "월세" in text else 1
+                vectors[index, offset] = 1
+            return vectors
+
+    path = tmp_path / "services.npy"
+    monkeypatch.setenv("MALCONG_SERVICE_VECTORS", str(path))
+    monkeypatch.setattr(embeddings, "_encoder", lambda _: FixtureEncoder())
+    with pytest.raises(FileNotFoundError, match="index"):
+        search("월세", "livelihood", {}, "semantic")
+    embeddings.build_index()
+
+    results = search("월세", "livelihood", {}, "semantic")
+    assert [result.service_id for result in results] == ["01", "02", "03"]
+    assert all(result.reason_path[0] == "의미 유사도" for result in results)
+    with sqlite3.connect(catalog) as conn:
+        conn.execute("UPDATE services SET name = '새로운 이름' WHERE service_id = '01'")
+    with pytest.raises(ValueError, match="database or encoder"):
+        search("월세", "livelihood", {}, "semantic")

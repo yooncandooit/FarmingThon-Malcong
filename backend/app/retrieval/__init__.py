@@ -8,10 +8,10 @@ from typing import Literal
 from .catalog import Service, load_services
 
 Domain = Literal["livelihood", "legal"]
-Mode = Literal["keyword"]
+Mode = Literal["keyword", "semantic"]
 ConditionStatus = Literal["met", "unknown", "not_met"]
 
-MODES = ("keyword",)
+MODES = ("keyword", "semantic",)
 LIMIT = 5
 DOMAIN_TAGS = {
     "livelihood": {"생활지원", "주거"},
@@ -100,3 +100,8 @@ def search(query: str, domain: Domain, facts: dict, mode: Mode = "keyword") -> l
     services = [service for service in catalog if in_domain(service, domain)]
     if mode == "keyword":
         return _keyword(query, services)
+    from .embeddings import rank
+
+    eligible_ids = {service.service_id for service in services}
+    ranked = rank(query, catalog, eligible_ids)
+    return [_candidate(service, ("의미 유사도", service.name), score) for service, score in ranked[:LIMIT]]
