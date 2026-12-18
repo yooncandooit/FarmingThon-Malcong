@@ -277,11 +277,10 @@ git config core.hooksPath .githooks
 
 ## 9. 팀 소개
 
-| <a href="https://github.com/yooncandooit"><img src="https://github.com/yooncandooit.png" width="120px;" alt="김윤지"/></a> | <a href="https://github.com/dongchan0105"><img src="https://github.com/dongchan0105.png" width="120px;" alt="김동찬"/></a> | <a href="https://github.com/dvin-22"><img src="https://github.com/dvin-22.png" width="120px;" alt="김다인"/></a> | <a href="https://github.com/yeonthusiast"><img src="https://github.com/yeonthusiast.png" width="120px;" alt="하승연"/></a> |
+| <a href="https://github.com/dvin-22"><img src="https://github.com/dvin-22.png" width="120px;" alt="김다인"/></a> | <a href="https://github.com/dongchan0105"><img src="https://github.com/dongchan0105.png" width="120px;" alt="김동찬"/></a> | <a href="https://github.com/yooncandooit"><img src="https://github.com/yooncandooit.png" width="120px;" alt="김윤지"/></a> | <a href="https://github.com/yeonthusiast"><img src="https://github.com/yeonthusiast.png" width="120px;" alt="하승연"/></a> |
 | :---: | :---: | :---: | :---: |
-| **김윤지** | **김동찬** | **김다인** | **하승연** |
-| 기획, 평가 | AI | 백엔드, 데이터 | 프론트엔드 |
-| [@yooncandooit](https://github.com/yooncandooit) | [@dongchan0105](https://github.com/dongchan0105) | [@dvin-22](https://github.com/dvin-22) | [@yeonthusiast](https://github.com/yeonthusiast) |
+| **김다인** | **김동찬** | **김윤지** | **하승연** |
+| [@dvin-22](https://github.com/dvin-22) | [@dongchan0105](https://github.com/dongchan0105) | [@yooncandooit](https://github.com/yooncandooit) | [@yeonthusiast](https://github.com/yeonthusiast) |
 
 ---
 
