@@ -28,7 +28,8 @@ sha256 (받은 날 2026-12-18):
 - 필수 파일: `onnx/model.onnx`, `onnx/tokenizer.json`. 두 파일 모두 같은 리비전에서 받는다.
 - 기본 디렉터리: `backend/models/multilingual-e5-small`. 다른 위치는 `MALCONG_E5_DIR`로 지정한다.
 
-저장소 루트에서 한 번 내려받고 문서 벡터를 만든다.
+문서 벡터 `data/clean/services.npy`는 저장소에 커밋되어 있으므로 **모델만 내려받으면 된다**.
+저장소 루트에서 한 번 실행한다.
 
 ```bash
 mkdir -p backend/models/multilingual-e5-small
@@ -36,9 +37,20 @@ model_url=https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f6
 for model_file in model.onnx tokenizer.json; do
   curl --fail --location --output "backend/models/multilingual-e5-small/${model_file}" "${model_url}/${model_file}"
 done
+shasum -a 256 backend/models/multilingual-e5-small/*
+```
+
+sha256 (받은 날 2026-12-19):
+- model.onnx `ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665`
+- tokenizer.json `0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39`
+
+정제 DB(`data/clean/malcong.sqlite`)의 서비스 문서가 바뀌었으면 벡터를 다시 만들어 함께 커밋한다.
+벡터가 DB나 모델과 맞지 않으면 검색이 `Rebuild ...` 오류를 낸다.
+
+```bash
 (cd backend && uv run python -m app.retrieval.embeddings)
 ```
 
 문서 벡터의 기본 경로는 `data/clean/services.npy`이며 `MALCONG_SERVICE_VECTORS`로 바꿀 수 있다.
-모델 또는 정제 DB의 서비스 검색 문서가 바뀌면 벡터를 다시 만든다. 준비가 끝나면 검색 프로세스는 로컬
+준비가 끝나면 검색 프로세스는 로컬
 파일만 읽는다. 모델 파일을 교체했으면 프로세스를 다시 시작한다.
