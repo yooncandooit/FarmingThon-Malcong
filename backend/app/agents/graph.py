@@ -20,23 +20,10 @@ from app.agents.state import AgentState, Deps, Reviewed, ReviewedPick, SearchFn
 from app.agents.supervisor import supervise
 from app.crisis import Detection
 from app.llm_client import LLMTurn
+from app.replies import NO_CARD_QUESTION
 from app.schemas.cards import SupportCard
 from app.schemas.chat import ConvState
 from app.support_cards import support_card
-
-# 결정#C2 되묻기 문장(2026-12-19 확정). 07 §2-3 unsure일 때 쓴다.
-FOLLOWUP_BY_TYPE = {
-    "control": "돈을 쓰거나 카드를 쓰는 걸 다른 사람이 정하고 있나요?",
-    "isolation": "누구를 만나거나 연락하는 걸 막는 사람이 있나요?",
-    "anger": "함께 있을 때 겁이 나거나 눈치를 보게 되나요?",
-    "physical": "다친 곳이 있다면, 어떻게 다치게 됐는지 말해 줄 수 있나요?",
-    "sexual": "원하지 않는 일이 있었다면, 편한 만큼만 말해 줄 수 있나요?",
-    "stalking": "원하지 않는데 계속 찾아오거나 연락하는 사람이 있나요?",
-    "money": "이번 달 생활비가 부족한가요, 소득이 줄었나요?",
-    "housing": "월세를 내기 어려운가요, 지낼 곳이 걱정되나요?",
-    "medical": "병원비를 내기 어려운 상황인가요?",
-}
-
 
 @dataclass(frozen=True)
 class AgentResult:
@@ -106,9 +93,9 @@ GRAPH = build_graph()
 
 
 def _followup(plan: CardPlan, reviewed: Reviewed) -> str | None:
-    """되묻기 1개(결정#C2): 모호한 유형이 있으면 미리 쓴 질문, 없으면 맨 위 지원의 확인 안 된 조건 질문."""
-    if plan.ask_about:
-        return FOLLOWUP_BY_TYPE.get(plan.ask_about)
+    """되묻기 1개(결정#C2, 05 §4-1): 모호한 안전 유형 질문(07 §2-3) → 카드의 확인 안 된 조건 질문 → 카드가 없으면 미리 쓴 질문."""
+    if plan.followup_question:
+        return plan.followup_question
     for card_id in plan.card_ids:
         kind, _, service_id = card_id.partition(":")
         if kind not in ("document", "support"):
@@ -116,7 +103,7 @@ def _followup(plan: CardPlan, reviewed: Reviewed) -> str | None:
         for cond in reviewed.conditions.get(service_id, ()):
             if cond.status == "unknown" and cond.question:
                 return cond.question
-    return None
+    return None if plan.card_ids else NO_CARD_QUESTION
 
 
 def _support_cards(plan: CardPlan, reviewed: Reviewed, deps: Deps) -> dict[str, SupportCard]:

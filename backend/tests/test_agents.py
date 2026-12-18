@@ -3,6 +3,8 @@
 import pytest
 
 from app.agents.graph import run
+from app.agents.ranking import FOLLOWUP_QUESTIONS
+from app.replies import NO_CARD_QUESTION
 from app.agents.reviewer import review
 from app.agents.supervisor import messages as supervisor_messages
 from app.crisis import detect
@@ -118,7 +120,14 @@ async def test_unclear_type_asks_prewritten_question():
     sup = {"needs": [], "risk_factors": [{"item": "control", "clarity": "unclear", "evidence": "돈 문제로 자주 다퉈요"}]}
     result, _ = await _run("돈 문제로 자주 다퉈요", [], RoleProvider(supervisor=[sup]))
     assert "safety" not in result.card_plan.card_ids  # 모호한 유형만으로는 안전 카드를 올리지 않는다
-    assert result.followup_question == "돈을 쓰거나 카드를 쓰는 걸 다른 사람이 정하고 있나요?"
+    assert result.followup_question == FOLLOWUP_QUESTIONS["control"]  # 07 §2-3 문장 그대로
+
+
+async def test_no_card_turn_asks_no_card_question():
+    sup = {"needs": [], "risk_factors": []}
+    result, _ = await _run("그냥 좀 답답해서요", [], RoleProvider(supervisor=[sup]), search=empty_search)
+    assert not result.card_plan.card_ids
+    assert result.followup_question == NO_CARD_QUESTION
 
 
 async def test_supervisor_drops_types_without_evidence_or_outside_list():
