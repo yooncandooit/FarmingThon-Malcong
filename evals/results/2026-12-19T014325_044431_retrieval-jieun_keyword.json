@@ -1,0 +1,82 @@
+{
+  "set": "retrieval-jieun",
+  "mode": "keyword",
+  "run_at": "2026-12-19T01:43:25",
+  "suite": "demo_regression",
+  "case_sha256": "6d01402299e3a86ae72b5df34aff8e91e87c863f541215527ca20679bbd2904e",
+  "fingerprints": {
+    "db_sha256": "90110132cf587cb2d0fd13a2bc58009e5e980547954fc2684f3d65b9898411ae"
+  },
+  "available_condition_rows": 44,
+  "n": 2,
+  "passed": 0,
+  "cases": [
+    {
+      "id": "jieun-2",
+      "expected_service_ids": [
+        "WLF00003201"
+      ],
+      "candidate_service_ids": [
+        "WLF00001063",
+        "WLF00001079",
+        "WLF00004661",
+        "WLF00003241",
+        "WLF00006284"
+      ],
+      "hit_at_5": false,
+      "reason_paths": {
+        "WLF00001063": [
+          "키워드 일치",
+          "월세",
+          "주거안정 월세대출"
+        ],
+        "WLF00001079": [
+          "키워드 일치",
+          "월세",
+          "주거안정 월세대출 보증"
+        ],
+        "WLF00004661": [
+          "키워드 일치",
+          "월세",
+          "청년월세 지원사업"
+        ],
+        "WLF00003241": [
+          "키워드 일치",
+          "월세",
+          "노후긴급자금 대부사업"
+        ],
+        "WLF00006284": [
+          "키워드 일치",
+          "월세",
+          "한부모가족 공동 생활가정형(매입임대) 주거지원"
+        ]
+      },
+      "source_fields_match": true,
+      "condition_sources_match": true,
+      "unknown_without_facts": true,
+      "condition_statuses": {}
+    },
+    {
+      "id": "jieun-3",
+      "expected_service_ids": [
+        "WLF00001072",
+        "WLF00001084"
+      ],
+      "candidate_service_ids": [
+        "WLF00001084"
+      ],
+      "hit_at_5": false,
+      "reason_paths": {
+        "WLF00001084": [
+          "키워드 일치",
+          "전화",
+          "여성긴급전화 1366센터 운영 지원"
+        ]
+      },
+      "source_fields_match": true,
+      "condition_sources_match": true,
+      "unknown_without_facts": true,
+      "condition_statuses": {}
+    }
+  ]
+}

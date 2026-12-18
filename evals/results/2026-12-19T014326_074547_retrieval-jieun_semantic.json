@@ -1,0 +1,98 @@
+{
+  "set": "retrieval-jieun",
+  "mode": "semantic",
+  "run_at": "2026-12-19T01:43:26",
+  "suite": "demo_regression",
+  "case_sha256": "6d01402299e3a86ae72b5df34aff8e91e87c863f541215527ca20679bbd2904e",
+  "fingerprints": {
+    "db_sha256": "90110132cf587cb2d0fd13a2bc58009e5e980547954fc2684f3d65b9898411ae",
+    "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "vector_index_sha256": "3e2d82c2be2e7639f6680eda9d24f98aaac03ad361912d6ea1b65e1549097cfe"
+  },
+  "available_condition_rows": 44,
+  "n": 2,
+  "passed": 0,
+  "cases": [
+    {
+      "id": "jieun-2",
+      "expected_service_ids": [
+        "WLF00003201"
+      ],
+      "candidate_service_ids": [
+        "WLF00004661",
+        "WLF00000087",
+        "WLF00003168",
+        "WLF00003172",
+        "WLF00000917"
+      ],
+      "hit_at_5": false,
+      "reason_paths": {
+        "WLF00004661": [
+          "의미 유사도",
+          "청년월세 지원사업"
+        ],
+        "WLF00000087": [
+          "의미 유사도",
+          "지방세 비과세감면(주민세, 취득세, 자동차세, 재산세, 지역자원시설세 등)"
+        ],
+        "WLF00003168": [
+          "의미 유사도",
+          "(북한이탈주민)취업 지원"
+        ],
+        "WLF00003172": [
+          "의미 유사도",
+          "(북한이탈주민)정착금 지원"
+        ],
+        "WLF00000917": [
+          "의미 유사도",
+          "긴급복지 주거지원"
+        ]
+      },
+      "source_fields_match": true,
+      "condition_sources_match": true,
+      "unknown_without_facts": true,
+      "condition_statuses": {}
+    },
+    {
+      "id": "jieun-3",
+      "expected_service_ids": [
+        "WLF00001072",
+        "WLF00001084"
+      ],
+      "candidate_service_ids": [
+        "WLF00006308",
+        "WLF00000065",
+        "WLF00006310",
+        "WLF00006309",
+        "WLF00003186"
+      ],
+      "hit_at_5": false,
+      "reason_paths": {
+        "WLF00006308": [
+          "의미 유사도",
+          "무료법률상담"
+        ],
+        "WLF00000065": [
+          "의미 유사도",
+          "발달장애인 공공후견지원 사업"
+        ],
+        "WLF00006310": [
+          "의미 유사도",
+          "개인회생 파산 종합지원(지원센터)"
+        ],
+        "WLF00006309": [
+          "의미 유사도",
+          "법률구조"
+        ],
+        "WLF00003186": [
+          "의미 유사도",
+          "양육비 이행 원스톱 종합서비스"
+        ]
+      },
+      "source_fields_match": true,
+      "condition_sources_match": true,
+      "unknown_without_facts": true,
+      "condition_statuses": {}
+    }
+  ]
+}
