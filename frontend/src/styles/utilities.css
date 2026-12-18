@@ -1,0 +1,17 @@
+@custom-variant short (@media (max-height: 34rem));
+
+@custom-variant sheet-open (:has([role='dialog']) &);
+
+@custom-variant modal-open (:has([role='alertdialog']) &);
+
+@utility mask-under-header {
+  mask-image: linear-gradient(to bottom, transparent 2.75rem, black 6.5rem);
+}
+
+@utility list-square {
+  list-style-type: square;
+}
+
+@utility list-circle {
+  list-style-type: circle;
+}
