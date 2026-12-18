@@ -17,7 +17,7 @@ from app.llm_client import LLMTurn
 from app.replies import notice_for, quick_replies_for
 from app.retrieval import Candidate, search
 from app.schemas.agents import Domain
-from app.schemas.cards import FIRST_SENTENCE_FALLBACK, Card, DocumentCard, SafetyCard, SupportCard
+from app.schemas.cards import Card, DocumentCard, SafetyCard, SupportCard, first_sentence_fallback
 from app.schemas.chat import ChatRequest, ConvState, Meta, PrepItems
 from app.schemas.sse import CardsEvent, ChatEvent, CrisisEvent, DoneEvent
 
@@ -119,10 +119,11 @@ def _set_document_state(state: ConvState, cards: list[Card]) -> ConvState:
     return state.model_copy(update={"doc_service_id": doc_service_id})
 
 
-def _fallback_sentence(card: Card) -> Card:
+def _fallback_sentence(card: Card, no_call: bool) -> Card:
+    """첫 문장이 비면 고정 문장(결정#C12). 통화 불가 신호가 없으면 '전화하기 어렵다'를 넣지 않는다."""
     if isinstance(card, SafetyCard) and card.first_sentence is None:
         return card.model_copy(update={
-            "first_sentence": FIRST_SENTENCE_FALLBACK, "first_sentence_is_fallback": True,
+            "first_sentence": first_sentence_fallback(no_call), "first_sentence_is_fallback": True,
         })
     return card
 
@@ -130,7 +131,7 @@ def _fallback_sentence(card: Card) -> Card:
 def _emergency_cards(req: ChatRequest, detection: Detection, state: ConvState) -> list[Card]:
     with closing(connect()) as con:
         cards = assemble_cards(con, detection, state, gu_code=req.gu_code, dong_code=req.dong_code)
-    return [_fallback_sentence(card) for card in cards]
+    return [_fallback_sentence(card, state.no_call) for card in cards]
 
 
 async def run_agent(prepared: PreparedTurn, detection: Detection, turn: LLMTurn) -> "AgentResult":
@@ -164,7 +165,7 @@ def _final_cards(req: ChatRequest, detection: Detection, prepared: PreparedTurn,
                 "first_sentence": result.first_sentence,
                 "first_sentence_is_fallback": result.first_sentence_is_fallback,
             })
-            card = _fallback_sentence(card)
+            card = _fallback_sentence(card, state.no_call)
         elif isinstance(card, SupportCard):
             previous = existing.get(card.id) or card
             reviewed = result.support_cards.get(card.id)
@@ -204,7 +205,7 @@ async def chat_events(req: ChatRequest, metrics: ChatMetrics) -> AsyncIterator[C
     turn = metrics.turn = LLMTurn.for_request(req.demo)
     turn.max_calls = min(turn.max_calls, CHAT_CALL_LIMIT)
     if turn.force_fail:
-        prepared.cards = [_fallback_sentence(card) for card in prepared.cards]
+        prepared.cards = [_fallback_sentence(card, prepared.state.no_call) for card in prepared.cards]
     yield CardsEvent(cards=prepared.cards)
 
     result = None
