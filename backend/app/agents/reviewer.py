@@ -1,12 +1,3 @@
-"""검토(reviewer). LLM 없이 코드로만 대조, 같은 입력이면 항상 같은 결과(결정#A3, 05 명세서 §4-4).
-
-- 후보(retrieval이 DB 원본에서 준 것) 밖 id, DB에 없는 id는 버린다. 원본에 없는 내용은 더하지 않는다.
-- 조건 상태는 코드 판정(retrieval)만 쓴다. LLM의 조건 판단은 쓰지 않는다(프롬프트도 비워 두라고 함).
-  소득·재산 조건은 언제나 unknown(결정#C4). mismatch는 순서에만 쓰고 화면에 "해당 안 됨"으로 쓰지 않는다.
-- 추천 이유·다음 행동에 번호(숫자 3개 이상, 한글로 쓴 번호), 기관 이름 같은 말, 제도 이름이 섞이면 그 문장만 비운다(절대 규칙 2·8).
-- 도메인 LLM이 실패하면 그 도메인 후보 위에서부터 이유 없이 채운다(검색 카드로 대체).
-"""
-
 import re
 import sqlite3
 
@@ -15,12 +6,11 @@ from app.schemas.agents import DomainOutput
 from app.schemas.cards import ConditionView
 
 FALLBACK_PICKS = 3
-DOMAINS = ("livelihood", "legal")  # 순서 고정 → 같은 입력이면 같은 출력
-_DIGIT = re.compile(r"\d")  # 숫자 3개 이상이면 번호로 본다: 1366, 1 3 6 6, 02-…
-_SPELLED = re.compile(r"[공영일이삼사오육칠팔구]{3,}")  # "일삼육육" 같은 한글로 쓴 번호
-# 기관 이름처럼 보이는 말. 이름·기관은 DB 값만 쓴다(절대 규칙 2). 쉼터는 어디에도 노출하지 않는다(절대 규칙 8)
+DOMAINS = ("livelihood", "legal")
+_DIGIT = re.compile(r"\d")
+_SPELLED = re.compile(r"[공영일이삼사오육칠팔구]{3,}")
 _INSTITUTION = re.compile(r"센터|상담소|쉼터|보호시설|경찰서|공단|재단|협회|지원단|사무소")
-_CODE_STATUS = {"met": "match", "not_met": "mismatch"}  # retrieval → 화면 표기
+_CODE_STATUS = {"met": "match", "not_met": "mismatch"}
 
 
 def _clean(text: str | None, names: tuple[str, ...]) -> str | None:
@@ -94,6 +84,6 @@ def review(
     return Reviewed(
         picks=picks,
         conditions=conditions,
-        doc_service_id=chosen or doc_service_id,  # 서류 카드는 지우지 않는다(결정#C14)
+        doc_service_id=chosen or doc_service_id,
         first_sentence_draft=legal.first_sentence if legal else None,
     )
