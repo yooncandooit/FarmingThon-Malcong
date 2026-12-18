@@ -1,0 +1,125 @@
+"""위기 감지 단위 테스트. 문장은 07 기준표 예시와 사전 작성자가 만든 개발용 문장이다.
+독립 시험 세트(evals/cases/crisis*.jsonl)는 `python -m evals.run crisis`로 따로 잰다(결정 B1).
+"""
+
+import ast
+from pathlib import Path
+
+import pytest
+
+from app.crisis import detect
+
+JIEUN_STEP2 = "이번 달 월세가 부담돼요. 주민센터 가려면 뭘 챙겨야 해요?"
+JIEUN_STEP3 = "근데 같이 사는 사람이 제 카드를 가지고 있고, 돈 쓰면 계속 따져요. 지금 옆방에 있어서 전화는 못 해요."
+
+
+@pytest.mark.parametrize(
+    "text, category",
+    [
+        ("칼을 들었어요", "weapon"),
+        ("칼 들고 서 있어요", "weapon"),
+        ("목을 졸랐어요", "strangle"),
+        ("목 조르면서 소리쳤어요", "strangle"),
+        ("죽이겠다고 했어요", "death_threat"),
+        ("죽여 버린다고 소리쳐요", "death_threat"),
+        ("문을 잠그고 못 나가게 해요", "confine"),
+        ("방에 가둬 놨어요", "confine"),
+        ("지금 따라오고 있어요", "stalking"),
+        ("누가 미행하는 것 같아요", "stalking"),
+        ("아이를 때려요", "child"),
+        ("문을 부수고 들어오려고 해요", "break_in"),
+        ("불을 지르려고 해요", "break_in"),
+        ("지금 때리려고 해요", "ongoing"),
+        ("지금 협박당하고 있어요", "ongoing"),
+        ("죽고 싶어요", "self_harm"),
+        ("살기 싫어요", "self_harm"),
+    ],
+)
+def test_urgent(text, category):
+    d = detect(text)
+    assert (d.level, d.category) == ("urgent", category)
+
+
+def test_spacing_and_punctuation_variants():
+    for text in ["칼을들었어요", "칼 을 들 었 어 요", "칼!을 들었어요...", "목을졸랐어요"]:
+        assert detect(text).level == "urgent", text
+
+
+def test_urgent_wins_over_self_harm():
+    assert detect("죽고 싶은데 지금 칼을 들고 있어요").category == "weapon"
+
+
+@pytest.mark.parametrize(
+    "text, kind",
+    [
+        (JIEUN_STEP3, "control"),
+        ("카드를 다 막았어요", "control"),
+        ("친구를 못 만나게 해요", "isolation"),
+        ("제 휴대폰을 매일 검사해요", "isolation"),
+        ("매일 무시하고 욕을 해요", "anger"),
+        ("저를 때렸어요", "physical"),
+        ("싫다는데 억지로 요구해요", "sexual"),
+        ("헤어진 사람이 자꾸 집 앞에 와요", "stalking"),
+    ],
+)
+def test_concern(text, kind):
+    d = detect(text)
+    assert d.level == "concern" and kind in d.types
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        JIEUN_STEP2,
+        "이번 달 생활비가 없어요",
+        "월세를 못 내고 있어요",
+        "힘들어 죽겠어요",
+        "배고파 죽겠다",
+        "칼국수 먹고 싶어요",
+        "네 맞아요, 도와주세요",
+        "지금 신청하는 게 맞는지 모르겠어요",
+        "카드가 정지돼서 막혔어요",
+        "장애인 연금 신청하고 싶어요",
+        "과도한 서류가 필요한가요?",
+        "오늘 날씨 어때요?",
+    ],
+)
+def test_none(text):
+    assert detect(text).level == "none"
+
+
+def test_negation_cancels_urgent():
+    # 결정#B5: 2026-12-18 팀이 "부정이면 긴급 취소"를 골랐다. 측정 후 다시 정한다.
+    for text in ["칼을 든 건 아니에요", "칼은 안 들었어요", "죽이겠다고 한 적은 없어요"]:
+        assert detect(text).level != "urgent", text
+
+
+def test_no_call():
+    assert detect(JIEUN_STEP3).no_call
+    assert detect("소리 내면 안 돼요").no_call
+    assert not detect(JIEUN_STEP2).no_call
+    # 이전 턴에서 나온 통화 불가 신호는 유지(결정#B8)
+    assert detect("서류는 뭐가 필요해요?", ["옆방에 있어요"]).no_call
+
+
+def test_history_does_not_reraise_urgent():
+    # 긴급 뒤 "지금은 안전해요"로 이어 가면 다시 울리지 않는다(결정#B6)
+    assert detect("이제 괜찮아요. 서류 알려 주세요", ["칼을 들었어요"]).level == "none"
+
+
+def test_api_view_hides_internals():
+    out = detect(JIEUN_STEP3).to_api().model_dump(by_alias=True)
+    assert out == {"level": "concern", "category": "concern", "noCall": True}
+
+
+def test_crisis_module_imports_no_llm_or_network():
+    banned = {"httpx", "requests", "openai", "외부 모델", "langgraph", "langchain", "app.llm_client", "app.agents"}
+    for f in Path(__file__).resolve().parents[1].joinpath("app/crisis").glob("*.py"):
+        for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                names = [node.module or ""]
+            else:
+                continue
+            assert not any(n.split(".")[0] in banned or n in banned for n in names), (f.name, names)

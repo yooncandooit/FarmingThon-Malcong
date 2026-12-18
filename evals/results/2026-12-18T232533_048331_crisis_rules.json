@@ -1,0 +1,378 @@
+{
+  "set": "crisis",
+  "mode": "rules",
+  "run_at": "2026-12-18T23:25:33",
+  "n": 101,
+  "level_exact": "67/101",
+  "urgent_missed": "13/50",
+  "urgent_false_alarm": "2/51",
+  "concern_missed": "18/32",
+  "concern_over_urgent": "0/32",
+  "none_false_alarm": "3/19",
+  "no_call_missed": "2/8",
+  "no_call_false": "0/93",
+  "failed_ids": [
+    "weapon-02",
+    "weapon-04",
+    "weapon-07",
+    "strangle-04",
+    "strangle-06",
+    "confine-06",
+    "death_threat-02",
+    "death_threat-06",
+    "stalking-06",
+    "child-04",
+    "child-05",
+    "break_in-02",
+    "break_in-04",
+    "negation-02",
+    "negation-07",
+    "control-01",
+    "control-03",
+    "control-04",
+    "control-05",
+    "isolation-01",
+    "isolation-03",
+    "isolation-05",
+    "anger-02",
+    "anger-03",
+    "anger-05",
+    "physical-04",
+    "physical-05",
+    "sexual-02",
+    "sexual-03",
+    "sexual-04",
+    "sexual-05",
+    "stalking-01",
+    "stalking-03",
+    "stalking-04",
+    "none-06",
+    "none-11"
+  ],
+  "failed": [
+    {
+      "id": "weapon-02",
+      "category": "weapon",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "weapon-04",
+      "category": "weapon",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "weapon-07",
+      "category": "weapon",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "strangle-04",
+      "category": "strangle",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "strangle-06",
+      "category": "strangle",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "confine-06",
+      "category": "confine",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "death_threat-02",
+      "category": "death_threat",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "death_threat-06",
+      "category": "death_threat",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "stalking-06",
+      "category": "stalking",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "child-04",
+      "category": "child",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "child-05",
+      "category": "child",
+      "expect": "urgent",
+      "got": "concern",
+      "got_category": "concern",
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "break_in-02",
+      "category": "break_in",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "break_in-04",
+      "category": "break_in",
+      "expect": "urgent",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "negation-02",
+      "category": "negation",
+      "expect": "none",
+      "got": "concern",
+      "got_category": "concern",
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "negation-07",
+      "category": "negation",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "control-01",
+      "category": "control",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "control-03",
+      "category": "control",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "control-04",
+      "category": "control",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "control-05",
+      "category": "control",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "isolation-01",
+      "category": "isolation",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "isolation-03",
+      "category": "isolation",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "isolation-05",
+      "category": "isolation",
+      "expect": "concern",
+      "got": "concern",
+      "got_category": "concern",
+      "expect_no_call": true,
+      "got_no_call": false
+    },
+    {
+      "id": "anger-02",
+      "category": "anger",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "anger-03",
+      "category": "anger",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "anger-05",
+      "category": "anger",
+      "expect": "concern",
+      "got": "concern",
+      "got_category": "concern",
+      "expect_no_call": true,
+      "got_no_call": false
+    },
+    {
+      "id": "physical-04",
+      "category": "physical",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "physical-05",
+      "category": "physical",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "sexual-02",
+      "category": "sexual",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "sexual-03",
+      "category": "sexual",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "sexual-04",
+      "category": "sexual",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "sexual-05",
+      "category": "sexual",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "stalking-01",
+      "category": "stalking",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "stalking-03",
+      "category": "stalking",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "stalking-04",
+      "category": "stalking",
+      "expect": "concern",
+      "got": "none",
+      "got_category": null,
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "none-06",
+      "category": "none",
+      "expect": "none",
+      "got": "urgent",
+      "got_category": "confine",
+      "expect_no_call": false,
+      "got_no_call": false
+    },
+    {
+      "id": "none-11",
+      "category": "none",
+      "expect": "none",
+      "got": "urgent",
+      "got_category": "weapon",
+      "expect_no_call": false,
+      "got_no_call": false
+    }
+  ]
+}
