@@ -1,5 +1,3 @@
-"""긴급 판정에 대한 고정 연락 채널. 카드 표시와 별개로 발신은 이용자가 선택한다."""
-
 from datetime import date
 
 from app.schemas.base import Source
