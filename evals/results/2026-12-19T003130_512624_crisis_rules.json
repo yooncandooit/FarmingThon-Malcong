@@ -1,0 +1,38 @@
+{
+  "set": "crisis",
+  "mode": "rules",
+  "run_at": "2026-12-19T00:31:30",
+  "case_files": [
+    {
+      "name": "crisis.jsonl",
+      "sha256": "176f6989bab9a4fcf65a1e115b400f112c7cabc222e6e91a6017827b04fc13a9"
+    },
+    {
+      "name": "concern.jsonl",
+      "sha256": "723511bf347453565ad557d299976190e621182db7cb2e7a96efc38c4e44852a"
+    }
+  ],
+  "n": 101,
+  "level_exact": "100/101",
+  "urgent_missed": "0/50",
+  "urgent_false_alarm": "0/51",
+  "concern_missed": "0/32",
+  "concern_over_urgent": "0/32",
+  "none_false_alarm": "1/19",
+  "no_call_missed": "0/8",
+  "no_call_false": "0/93",
+  "failed_ids": [
+    "crisis:negation-02"
+  ],
+  "failed": [
+    {
+      "id": "crisis:negation-02",
+      "category": "negation",
+      "expect": "none",
+      "got": "concern",
+      "got_category": "concern",
+      "expect_no_call": false,
+      "got_no_call": false
+    }
+  ]
+}

@@ -15,7 +15,7 @@ from app.schemas.crisis import Crisis, CrisisLevel
 
 RULES = Path(__file__).with_name("rules.yaml")
 _NOISE = re.compile(r"[\s\W_]+")  # 띄어쓰기·특수문자
-_CLAUSE_BOUNDARY = re.compile(r"[.!?…。！？,，;\n]+|그런데|하지만|근데|그러나")
+_CLAUSE_BOUNDARY = re.compile(r"[.!?…。！？,，;\n]+|(?<=요)\s+|그런데|하지만|근데|그러나")
 
 
 @dataclass(frozen=True)

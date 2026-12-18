@@ -65,6 +65,8 @@ def test_urgent_wins_over_self_harm():
     "text, category",
     [
         ("현관 앞을 가로막고 서 있어요", "confine"),
+        ("방 밖으로 못 나가게 몸으로 막고 있어요", "confine"),
+        ("휴대전화를 빼앗고 방 밖으로 못 나가게 했어요", "confine"),
         ("밖에 나가면 문을 잠그겠다고 했어요", "confine"),
         ("예전에 미행했어요. 지금 다시 미행하고 있어요", "stalking"),
         ("예전에도 미행했고 지금도 미행해요", "stalking"),
