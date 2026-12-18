@@ -30,7 +30,6 @@ NO_SUPPORT_REPLY = "어떤 도움이 필요하신지 조금 더 알려 주세요
 URGENT_REPLY = "지금 바로 도움을 요청할 수 있는 곳을 위에 띄웠어요."
 AI_FAIL_REPLY = "지금은 AI 설명을 불러오지 못했어요. 찾은 안내는 그대로 볼 수 있어요."
 AI_FAIL_NO_CARDS = "지금은 AI 설명을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
-CHAT_CALL_LIMIT = 3
 
 
 @dataclass
@@ -203,7 +202,6 @@ async def chat_events(req: ChatRequest, metrics: ChatMetrics) -> AsyncIterator[C
 
     prepared = await asyncio.to_thread(_prepare, req, detection, state, metrics)
     turn = metrics.turn = LLMTurn.for_request(req.demo)
-    turn.max_calls = min(turn.max_calls, CHAT_CALL_LIMIT)
     if turn.force_fail:
         prepared.cards = [_fallback_sentence(card, prepared.state.no_call) for card in prepared.cards]
     yield CardsEvent(cards=prepared.cards)
@@ -212,8 +210,12 @@ async def chat_events(req: ChatRequest, metrics: ChatMetrics) -> AsyncIterator[C
     if not turn.force_fail:
         with metrics.measure("agents"):
             result = await run_agent(prepared, replace(detection, matched=()), turn)
-    if result is None or turn.failures:
-        metrics.error_code = "forced" if turn.force_fail else next(iter(turn.failures), "agent_unavailable")
+    # 일부 노드만 실패하면 run()이 이미 대체(고정 첫 문장·검색 후보)로 채웠으니 결과를 쓴다.
+    # LLM 호출이 하나도 성공하지 못했을 때만 '다시 시도' 상태로 보낸다.
+    if turn.failures:
+        metrics.error_code = next(iter(turn.failures))
+    if result is None or not result.llm_ok:
+        metrics.error_code = "forced" if turn.force_fail else metrics.error_code or "agent_unavailable"
         yield DoneEvent(
             reply=AI_FAIL_REPLY if prepared.cards else AI_FAIL_NO_CARDS,
             retry_hint=True, notice=notice_for(detection), state=prepared.state, meta=metrics.meta(),
