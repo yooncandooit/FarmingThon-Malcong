@@ -1,9 +1,3 @@
-"""에이전트 시스템 프롬프트. 평가 전에 고정한다(05 명세서 §6-6).
-
-바꾸면 evals(agents·injection)를 다시 돌리고 결과를 커밋에 적는다.
-유형 설명은 07 위험요인기준표 §2-1·2-2, 선택 규칙은 §2-5를 옮겼다.
-"""
-
 from app.guard.wrap import SYSTEM_GUARD
 
 COMMON = """

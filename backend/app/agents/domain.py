@@ -1,9 +1,3 @@
-"""생계(livelihood)·법률(legal) 에이전트. 각 LLM ≤1회(05 명세서 §4-2).
-
-검색(retrieval)이 준 후보 id 안에서만 고르게 하고, 프롬프트에는 id·추천 경로·조건만 넣는다.
-이름·전화번호는 넣지 않는다(검토 후 DB 값으로 채움).
-"""
-
 import asyncio
 import json
 import logging
@@ -49,10 +43,9 @@ def messages(domain: Domain, state: AgentState, candidates: list[CandidateLike])
 
 
 async def find(domain: Domain, state: AgentState, deps: Deps) -> list[CandidateLike]:
-    # TODO(결정#C4): 대화에서 뽑은 사실(facts)이 아직 없어 조건은 대부분 unknown으로 나온다
     try:
         found = await asyncio.to_thread(deps.search, state["masked_text"], domain, {})
-    except Exception as e:  # 검색이 죽어도 턴은 이어 간다(카드 없이). 본문은 남기지 않는다
+    except Exception as e:
         log.error("search_error domain=%s type=%s", domain, type(e).__name__)
         return []
     return list(found)[:MAX_CANDIDATES]
@@ -61,7 +54,7 @@ async def find(domain: Domain, state: AgentState, deps: Deps) -> list[CandidateL
 async def run_domain(domain: Domain, state: AgentState, deps: Deps) -> AgentState:
     candidates = await find(domain, state, deps)
     out = None
-    if candidates:  # 후보가 없으면 고를 것이 없으니 LLM을 부르지 않는다
+    if candidates:
         res = await call(
             messages(domain, state, candidates),
             DomainOutput,
