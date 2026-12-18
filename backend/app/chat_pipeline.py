@@ -131,3 +131,50 @@ def _emergency_cards(req: ChatRequest, detection: Detection, state: ConvState) -
     with closing(connect()) as con:
         cards = assemble_cards(con, detection, state, gu_code=req.gu_code, dong_code=req.dong_code)
     return [_fallback_sentence(card) for card in cards]
+
+
+async def run_agent(prepared: PreparedTurn, detection: Detection, turn: LLMTurn) -> "AgentResult":
+    from app.agents.graph import run
+
+    def search(query: str, domain: Domain, facts: dict) -> list[Candidate]:
+        if query == prepared.text and not facts and domain in prepared.candidates:
+            return prepared.candidates[domain]
+        return find_candidates(query, domain, facts)
+
+    with closing(connect()) as con:
+        return await run(prepared.text, prepared.history, detection, prepared.state, search=search, turn=turn, con=con)
+
+
+def _final_cards(req: ChatRequest, detection: Detection, prepared: PreparedTurn, result: "AgentResult") -> tuple[list[Card], ConvState]:
+    state = result.state.model_copy(update={
+        "no_call": prepared.state.no_call,
+        "concern_raised": prepared.state.concern_raised or result.state.concern_raised,
+        "doc_service_id": prepared.state.doc_service_id or result.state.doc_service_id,
+    })
+    existing = {card.id: card for card in prepared.cards if isinstance(card, SupportCard)}
+    with closing(connect()) as con:
+        cards = assemble_cards(
+            con, detection, state, gu_code=req.gu_code, dong_code=req.dong_code,
+            support_ids=[card.service_id for card in result.support_cards.values()],
+        )
+    hydrated = []
+    for card in cards:
+        if isinstance(card, SafetyCard):
+            card = card.model_copy(update={
+                "first_sentence": result.first_sentence,
+                "first_sentence_is_fallback": result.first_sentence_is_fallback,
+            })
+            card = _fallback_sentence(card)
+        elif isinstance(card, SupportCard):
+            previous = existing.get(card.id) or card
+            reviewed = result.support_cards.get(card.id)
+            if reviewed is not None:
+                card = card.model_copy(update={
+                    "reason": reviewed.reason,
+                    "next_action": reviewed.next_action,
+                    "conditions": reviewed.conditions or previous.conditions,
+                })
+            else:
+                card = previous
+        hydrated.append(card)
+    return hydrated, _masked_state(_set_document_state(state, hydrated))
