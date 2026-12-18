@@ -1,12 +1,3 @@
-"""에이전트 그래프와 `run()`(agents/외부 모델.md, 05 명세서 §1).
-
-START → supervisor(LLM 1회) → livelihood ∥ legal(각 ≤1회, 필요한 것만) → reviewer(코드) → END
-그 뒤 카드 순서(ranking)·되묻기·첫 문장 검사는 코드로 정한다. LLM은 관여하지 않는다.
-
-정상 흐름의 LLM 호출은 최대 3회, 파싱 실패 재시도를 포함한 상한은 4회(llm_client가 센다).
-긴급(urgent)은 라우터가 먼저 끝내므로 여기 오지 않는다. 와도 LLM 없이 순서만 정한다.
-"""
-
 from dataclasses import dataclass, field
 
 from langchain_core.runnables import RunnableConfig
@@ -27,18 +18,13 @@ from app.support_cards import support_card
 
 @dataclass(frozen=True)
 class AgentResult:
-    """#47(/api/chat)이 카드를 조립할 때 쓰는 결과. 긴급·안전·서류 카드 본문은 라우터가 DB·고정값으로 만든다."""
-
-    card_plan: CardPlan  # 화면 순서 그대로의 카드 id
-    support_cards: dict[str, SupportCard] = field(default_factory=dict)  # "support:<id>" → DB 값 + 검토 통과한 AI 설명
-    first_sentence: str | None = None  # 안전 카드가 있을 때만. 고치기·건너뛰기는 화면 몫
+    card_plan: CardPlan
+    support_cards: dict[str, SupportCard] = field(default_factory=dict)
+    first_sentence: str | None = None
     first_sentence_is_fallback: bool = False
     followup_question: str | None = None
-    clear_types: tuple[str, ...] = ()  # 안내 한 줄(notice) 고르기용. 화면에 유형을 보여 주지 않는다
-    # 검토를 통과한 추천 전체(07 표 밖 포함). 카드는 card_plan만 그린다. AI 실패 때 #47이 검색 카드로 쓸 수 있다
+    clear_types: tuple[str, ...] = ()
     picks: dict[str, ReviewedPick] = field(default_factory=dict)
-    # LLM 호출이 하나라도 성공했는지. False면 규칙·검색만으로 만든 결과라 #47이 '다시 시도' 상태로 보낸다.
-    # 일부만 실패하면 True이고, 실패한 노드는 이미 대체(고정 첫 문장·검색 후보)로 채워져 있다.
     llm_ok: bool = False
     state: ConvState = field(default_factory=ConvState)
 
@@ -60,7 +46,6 @@ async def _legal(state: AgentState, config: RunnableConfig) -> AgentState:
 
 
 async def _reviewer(state: AgentState, config: RunnableConfig) -> AgentState:
-    # async: 동기 노드는 LangGraph가 다른 스레드에서 돌려 sqlite 연결을 못 쓴다
     reviewed = review(
         state.get("domain_out", {}),
         state.get("candidates", {}),
@@ -81,7 +66,6 @@ def build_graph():
     g.add_node("legal", _legal)
     g.add_node("reviewer", _reviewer)
     g.add_edge(START, "supervisor")
-    # 반환한 노드들이 같은 단계에서 병렬로 돈다. 둘 다 끝나면 reviewer가 한 번 돈다.
     g.add_conditional_edges("supervisor", _route, ["livelihood", "legal", "reviewer"])
     g.add_edge("livelihood", "reviewer")
     g.add_edge("legal", "reviewer")
@@ -93,7 +77,6 @@ GRAPH = build_graph()
 
 
 def _followup(plan: CardPlan, reviewed: Reviewed) -> str | None:
-    """되묻기 1개(결정#C2, 05 §4-1): 모호한 안전 유형 질문(07 §2-3) → 카드의 확인 안 된 조건 질문 → 카드가 없으면 미리 쓴 질문."""
     if plan.followup_question:
         return plan.followup_question
     for card_id in plan.card_ids:
@@ -135,7 +118,6 @@ async def run(
     provider=None,
     settings=None,
 ) -> AgentResult:
-    """이용자 1턴. 입력 문장은 이미 가린(guard.mask) 것이어야 한다. 호출 수는 `turn.calls`."""
     if detection.level == "urgent":
         plan = plan_cards((), urgent=True, concern_raised=conv.concern_raised, doc_service_id=conv.doc_service_id)
         return AgentResult(card_plan=plan, state=conv)
