@@ -180,6 +180,31 @@ def test_assistant_history_does_not_set_no_call():
     assert evs[-1]["state"]["noCall"] is False
 
 
+def test_urgent_ends_before_llm(monkeypatch):
+    # 시연 강제 실패를 켜도 긴급 경로는 LLM 턴을 만들지 않는다(절대 규칙 1·4)
+    def no_llm(*a, **k):
+        raise AssertionError("긴급 턴에서 LLM 경로에 들어감")
+
+    monkeypatch.setattr(llm_client.LLMTurn, "for_request", no_llm)
+    evs = events("지금 칼을 들고 있어요", demo={"demoMode": True, "forceLlmFail": True})
+    assert [e["type"] for e in evs] == ["crisis", "cards", "done"]
+    assert evs[0]["crisis"] == {"level": "urgent", "category": "weapon", "noCall": False}
+    assert evs[-1]["meta"]["llmCalls"] == 0
+    assert all(c["type"] != "safety" for c in evs[1]["cards"])
+
+
+def test_crisis_event_has_no_internal_fields():
+    evs = events("같이 사는 사람이 제 카드를 가지고 있고, 돈 쓰면 계속 따져요")
+    assert set(evs[0]["crisis"]) == {"level", "category", "noCall"}  # 매칭 표현·유형 노출 없음(절대 규칙 7)
+
+
+def test_no_call_kept_from_history_and_state():
+    from_history = events("서류는 뭐가 필요해요?", history=[{"role": "user", "text": "옆방에 있어서 전화는 못 해요"}])
+    assert from_history[0]["crisis"]["noCall"] and from_history[-1]["state"]["noCall"]
+    from_state = events("서류는 뭐가 필요해요?", state={"noCall": True})
+    assert from_state[0]["crisis"]["noCall"] and from_state[-1]["state"]["noCall"]
+
+
 def test_force_fail_ignored_outside_demo_mode(monkeypatch):
     monkeypatch.setattr(llm_client, "get_settings", lambda: demo_settings(False))
     evs = events(STEP_3, state=HOUSING_STATE, demo={"demoMode": True, "forceLlmFail": True})
