@@ -58,7 +58,6 @@
   - [7.1 커밋 규칙](#71-커밋-규칙)
 - [8. 디렉토리 구조](#8-디렉토리-구조)
 - [9. 팀 소개](#9-팀-소개)
-- [10. 문서](#10-문서)
 
 ---
 
@@ -281,21 +280,3 @@ git config core.hooksPath .githooks
 | :---: | :---: | :---: | :---: |
 | **김다인** | **김동찬** | **김윤지** | **하승연** |
 | [@dvin-22](https://github.com/dvin-22) | [@dongchan0105](https://github.com/dongchan0105) | [@yooncandooit](https://github.com/yooncandooit) | [@yeonthusiast](https://github.com/yeonthusiast) |
-
----
-
-## 10. 문서
-
-| 문서 | 내용 |
-| --- | --- |
-| [docs/specs/persona.md](docs/specs/persona.md) | 페르소나(지은), 시연 시나리오, 버튼과 카드 문구 |
-| [docs/design-decisions.md](docs/design-decisions.md) | 팀 결정 기록 |
-| [docs/specs/00_결정필요사항.md](docs/specs/00_결정필요사항.md) | 결정이 필요한 항목과 추천 기본값 |
-| [docs/specs/01_기획명세서.md](docs/specs/01_기획명세서.md) | 사용자, 시나리오, 화면, 기능, 범위 |
-| [docs/specs/02_디자인명세서.md](docs/specs/02_디자인명세서.md) | 말투, 디자인 토큰, 컴포넌트, 화면 와이어, 접근성 |
-| [docs/specs/03_기술명세서.md](docs/specs/03_기술명세서.md) | API, 카드 스키마, 상태 흐름, 시연 모드, 실행 환경 |
-| [docs/specs/04_데이터명세서.md](docs/specs/04_데이터명세서.md) | 원본 필드, 정제 규칙, SQLite 스키마, 지식 그래프, 수작업 표 |
-| [docs/specs/05_에이전트명세서.md](docs/specs/05_에이전트명세서.md) | 입출력 스키마, 프롬프트 원칙, 위기 규칙 사전, 호출 예산 |
-| [docs/specs/06_평가명세서.md](docs/specs/06_평가명세서.md) | 시험 문장 세트, 채점 기준, 결과표 |
-| [docs/specs/07_위험요인기준표.md](docs/specs/07_위험요인기준표.md) | 위기·안전 우려 판단 기준 |
-| [docs/plan/사업수행계획서_v2.md](docs/plan/사업수행계획서_v2.md) | 사업수행계획서 |
