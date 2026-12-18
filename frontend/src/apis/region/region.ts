@@ -1,7 +1,11 @@
 import axiosInstance from '@/apis/axiosInstance';
 import { ENV } from '@/constants/env';
+import { COUNSELING_CENTERS } from '@/mocks/mockCounselingCenters';
+import { DISTRICTS } from '@/mocks/mockDistricts';
 import type { PlacesResponse, RegionsResponse } from '@/types/api';
-import type { TRegion } from '@/types/region/TRegion';
+import type { TRegion, TSafetyNet } from '@/types/region/TRegion';
+
+export const getSafetyNet = async (): Promise<TSafetyNet> => ({ districts: DISTRICTS, centers: COUNSELING_CENTERS });
 
 const loadMock = () => import('@/mocks/mockRegions');
 
