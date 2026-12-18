@@ -1,0 +1,1270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MalcongApi",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "chatRequest": {
+      "$ref": "#/$defs/ChatRequest"
+    },
+    "chatResponse": {
+      "$ref": "#/$defs/ChatResponse"
+    },
+    "chatEvent": {
+      "$ref": "#/$defs/ChatEvent"
+    },
+    "regionsResponse": {
+      "$ref": "#/$defs/RegionsResponse"
+    },
+    "placesResponse": {
+      "$ref": "#/$defs/PlacesResponse"
+    },
+    "safetyNetResponse": {
+      "$ref": "#/$defs/SafetyNetResponse"
+    }
+  },
+  "$defs": {
+    "CardsEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "cards",
+          "default": "cards",
+          "type": "string"
+        },
+        "cards": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "document": "#/$defs/DocumentCard",
+                "emergency": "#/$defs/EmergencyCard",
+                "safety": "#/$defs/SafetyCard",
+                "support": "#/$defs/SupportCard"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/EmergencyCard"
+              },
+              {
+                "$ref": "#/$defs/SafetyCard"
+              },
+              {
+                "$ref": "#/$defs/DocumentCard"
+              },
+              {
+                "$ref": "#/$defs/SupportCard"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "cards"
+      ],
+      "title": "CardsEvent",
+      "type": "object"
+    },
+    "Channel": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "chat",
+            "sms",
+            "call",
+            "web"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "hours": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "phone",
+        "url",
+        "hours"
+      ],
+      "title": "Channel",
+      "type": "object"
+    },
+    "ChatRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "history": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Turn"
+          },
+          "type": "array"
+        },
+        "state": {
+          "$ref": "#/$defs/ConvStateInput",
+          "default": {
+            "concernRaised": false,
+            "noCall": false,
+            "docServiceId": null,
+            "prepItems": {
+              "questions": [],
+              "situationSummary": ""
+            },
+            "summary": ""
+          }
+        },
+        "guCode": {
+          "pattern": "^\\d{5}$",
+          "type": "string"
+        },
+        "dongCode": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{10}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "demo": {
+          "$ref": "#/$defs/DemoFlags",
+          "default": {
+            "demoMode": false,
+            "forceLlmFail": false
+          }
+        }
+      },
+      "required": [
+        "text",
+        "guCode"
+      ],
+      "title": "ChatRequest",
+      "type": "object"
+    },
+    "ChatResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "crisis": {
+          "$ref": "#/$defs/Crisis"
+        },
+        "cards": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "document": "#/$defs/DocumentCard",
+                "emergency": "#/$defs/EmergencyCard",
+                "safety": "#/$defs/SafetyCard",
+                "support": "#/$defs/SupportCard"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/EmergencyCard"
+              },
+              {
+                "$ref": "#/$defs/SafetyCard"
+              },
+              {
+                "$ref": "#/$defs/DocumentCard"
+              },
+              {
+                "$ref": "#/$defs/SupportCard"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "reply": {
+          "type": "string"
+        },
+        "followupQuestion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "retryHint": {
+          "default": false,
+          "type": "boolean"
+        },
+        "quickReplies": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "state": {
+          "$ref": "#/$defs/ConvState"
+        },
+        "meta": {
+          "$ref": "#/$defs/Meta"
+        }
+      },
+      "required": [
+        "crisis",
+        "cards",
+        "reply",
+        "followupQuestion",
+        "retryHint",
+        "quickReplies",
+        "notice",
+        "state",
+        "meta"
+      ],
+      "title": "ChatResponse",
+      "type": "object"
+    },
+    "ConditionView": {
+      "additionalProperties": false,
+      "properties": {
+        "condId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "status": {
+          "default": "unknown",
+          "enum": [
+            "match",
+            "mismatch",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "condId",
+        "text",
+        "status",
+        "question"
+      ],
+      "title": "ConditionView",
+      "type": "object"
+    },
+    "ConvStateInput": {
+      "additionalProperties": false,
+      "properties": {
+        "concernRaised": {
+          "default": false,
+          "type": "boolean"
+        },
+        "noCall": {
+          "default": false,
+          "type": "boolean"
+        },
+        "docServiceId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "prepItems": {
+          "$ref": "#/$defs/PrepItemsInput",
+          "default": {
+            "situationSummary": "",
+            "questions": []
+          }
+        },
+        "summary": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "title": "ConvStateInput",
+      "type": "object"
+    },
+    "ConvState": {
+      "additionalProperties": false,
+      "properties": {
+        "concernRaised": {
+          "default": false,
+          "type": "boolean"
+        },
+        "noCall": {
+          "default": false,
+          "type": "boolean"
+        },
+        "docServiceId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "prepItems": {
+          "$ref": "#/$defs/PrepItems",
+          "default": {
+            "situationSummary": "",
+            "questions": []
+          }
+        },
+        "summary": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "concernRaised",
+        "noCall",
+        "docServiceId",
+        "prepItems",
+        "summary"
+      ],
+      "title": "ConvState",
+      "type": "object"
+    },
+    "CounselingCenter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "가정폭력",
+            "성폭력"
+          ],
+          "type": "string"
+        },
+        "districtCode": {
+          "pattern": "^11\\d{3}$",
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "districtCode",
+        "address",
+        "phone",
+        "lat",
+        "lng"
+      ],
+      "title": "CounselingCenter",
+      "type": "object"
+    },
+    "Crisis": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "default": "none",
+          "enum": [
+            "urgent",
+            "concern",
+            "none"
+          ],
+          "type": "string"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "noCall": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "level",
+        "category",
+        "noCall"
+      ],
+      "title": "Crisis",
+      "type": "object"
+    },
+    "CrisisEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "crisis",
+          "default": "crisis",
+          "type": "string"
+        },
+        "crisis": {
+          "$ref": "#/$defs/Crisis"
+        }
+      },
+      "required": [
+        "type",
+        "crisis"
+      ],
+      "title": "CrisisEvent",
+      "type": "object"
+    },
+    "DemoFlags": {
+      "additionalProperties": false,
+      "properties": {
+        "demoMode": {
+          "default": false,
+          "type": "boolean"
+        },
+        "forceLlmFail": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "title": "DemoFlags",
+      "type": "object"
+    },
+    "District": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^11\\d{3}$",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "counselingCenterCount": {
+          "type": "integer"
+        },
+        "nearest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NearestCenter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "office": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Place"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "population": {
+          "type": "integer"
+        },
+        "centersPer100k": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "counselingCenterCount",
+        "nearest",
+        "office",
+        "population",
+        "centersPer100k"
+      ],
+      "title": "District",
+      "type": "object"
+    },
+    "DocItem": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "issueUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name",
+        "issueUrl",
+        "note"
+      ],
+      "title": "DocItem",
+      "type": "object"
+    },
+    "DocumentCard": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "type": {
+          "const": "document",
+          "default": "document",
+          "type": "string"
+        },
+        "serviceId": {
+          "type": "string"
+        },
+        "serviceName": {
+          "type": "string"
+        },
+        "bringDocs": {
+          "items": {
+            "$ref": "#/$defs/DocItem"
+          },
+          "type": "array"
+        },
+        "writeDocs": {
+          "items": {
+            "$ref": "#/$defs/DocItem"
+          },
+          "type": "array"
+        },
+        "applyRoute": {
+          "type": "string"
+        },
+        "applyUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "center": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Place"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notice": {
+          "default": "상황에 따라 더 필요할 수 있어요. 최종 확인: 주민센터",
+          "type": "string"
+        },
+        "verifyAt": {
+          "default": "주소지 동 주민센터",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "type",
+        "serviceId",
+        "serviceName",
+        "bringDocs",
+        "writeDocs",
+        "applyRoute",
+        "applyUrl",
+        "center",
+        "notice",
+        "verifyAt"
+      ],
+      "title": "DocumentCard",
+      "type": "object"
+    },
+    "DoneEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "done",
+          "default": "done",
+          "type": "string"
+        },
+        "reply": {
+          "type": "string"
+        },
+        "followupQuestion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "retryHint": {
+          "default": false,
+          "type": "boolean"
+        },
+        "quickReplies": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "state": {
+          "$ref": "#/$defs/ConvState"
+        },
+        "meta": {
+          "$ref": "#/$defs/Meta"
+        }
+      },
+      "required": [
+        "type",
+        "reply",
+        "followupQuestion",
+        "retryHint",
+        "quickReplies",
+        "notice",
+        "state",
+        "meta"
+      ],
+      "title": "DoneEvent",
+      "type": "object"
+    },
+    "Dong": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^11\\d{8}$",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "name"
+      ],
+      "title": "Dong",
+      "type": "object"
+    },
+    "EmergencyCard": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "type": {
+          "const": "emergency",
+          "default": "emergency",
+          "type": "string"
+        },
+        "channels": {
+          "items": {
+            "$ref": "#/$defs/Channel"
+          },
+          "type": "array"
+        },
+        "policeStation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Place"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "type",
+        "channels",
+        "policeStation"
+      ],
+      "title": "EmergencyCard",
+      "type": "object"
+    },
+    "ErrorEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "error",
+          "default": "error",
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "code",
+        "message"
+      ],
+      "title": "ErrorEvent",
+      "type": "object"
+    },
+    "Gu": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^11\\d{3}$",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "dongs": {
+          "items": {
+            "$ref": "#/$defs/Dong"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "dongs"
+      ],
+      "title": "Gu",
+      "type": "object"
+    },
+    "Meta": {
+      "additionalProperties": false,
+      "properties": {
+        "llmCalls": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "llmCalls",
+        "ms",
+        "tokens"
+      ],
+      "title": "Meta",
+      "type": "object"
+    },
+    "NearestCenter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "distanceKm": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "distanceKm"
+      ],
+      "title": "NearestCenter",
+      "type": "object"
+    },
+    "Place": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "address",
+        "lat",
+        "lng"
+      ],
+      "title": "Place",
+      "type": "object"
+    },
+    "PlacesResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Place"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policeStations": {
+          "items": {
+            "$ref": "#/$defs/Place"
+          },
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "center",
+        "policeStations",
+        "sources"
+      ],
+      "title": "PlacesResponse",
+      "type": "object"
+    },
+    "PrepItemsInput": {
+      "additionalProperties": false,
+      "properties": {
+        "situationSummary": {
+          "default": "",
+          "type": "string"
+        },
+        "questions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "PrepItemsInput",
+      "type": "object"
+    },
+    "PrepItems": {
+      "additionalProperties": false,
+      "properties": {
+        "situationSummary": {
+          "default": "",
+          "type": "string"
+        },
+        "questions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "situationSummary",
+        "questions"
+      ],
+      "title": "PrepItems",
+      "type": "object"
+    },
+    "RegionsResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "gus": {
+          "items": {
+            "$ref": "#/$defs/Gu"
+          },
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "gus",
+        "source"
+      ],
+      "title": "RegionsResponse",
+      "type": "object"
+    },
+    "SafetyCard": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "type": {
+          "const": "safety",
+          "default": "safety",
+          "type": "string"
+        },
+        "title": {
+          "default": "통화 없이 전문상담 시작하기",
+          "type": "string"
+        },
+        "channels": {
+          "items": {
+            "$ref": "#/$defs/Channel"
+          },
+          "type": "array"
+        },
+        "firstSentence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "firstSentenceIsFallback": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "type",
+        "title",
+        "channels",
+        "firstSentence",
+        "firstSentenceIsFallback"
+      ],
+      "title": "SafetyCard",
+      "type": "object"
+    },
+    "SafetyNetResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "districts": {
+          "items": {
+            "$ref": "#/$defs/District"
+          },
+          "type": "array"
+        },
+        "centers": {
+          "items": {
+            "$ref": "#/$defs/CounselingCenter"
+          },
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "districts",
+        "centers",
+        "sources"
+      ],
+      "title": "SafetyNetResponse",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "checkedAt": {
+          "format": "date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "checkedAt"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "SupportCard": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "type": {
+          "const": "support",
+          "default": "support",
+          "type": "string"
+        },
+        "serviceId": {
+          "type": "string"
+        },
+        "serviceName": {
+          "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "agency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "nextAction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ConditionView"
+          },
+          "type": "array"
+        },
+        "verifyAt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "type",
+        "serviceId",
+        "serviceName",
+        "summary",
+        "agency",
+        "phone",
+        "reason",
+        "nextAction",
+        "conditions",
+        "verifyAt"
+      ],
+      "title": "SupportCard",
+      "type": "object"
+    },
+    "Turn": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "text"
+      ],
+      "title": "Turn",
+      "type": "object"
+    },
+    "ChatEvent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/CrisisEvent"
+        },
+        {
+          "$ref": "#/$defs/CardsEvent"
+        },
+        {
+          "$ref": "#/$defs/DoneEvent"
+        },
+        {
+          "$ref": "#/$defs/ErrorEvent"
+        }
+      ],
+      "title": "ChatEvent"
+    }
+  }
+}
