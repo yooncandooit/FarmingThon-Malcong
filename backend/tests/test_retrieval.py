@@ -144,6 +144,51 @@ def test_full_checks_explicit_facts_without_removing_candidates(graph_catalog, t
         assert [condition.status for condition in result[0].conditions] == ["unknown"] * 3
 
 
+def test_published_condition_rules_match_the_condition_table(monkeypatch):
+    import csv
+    import hashlib
+
+    from app.config import ROOT
+    from app.retrieval.conditions import RULES, check, rules_path
+
+    db = ROOT / "data/clean/malcong.sqlite"
+    monkeypatch.setenv("MALCONG_DB", str(db))
+    monkeypatch.delenv("MALCONG_CONDITION_RULES", raising=False)
+    with (ROOT / "data/kg/support_conditions.csv").open(encoding="utf-8", newline="") as source:
+        rows = {(row["service_id"], row["cond_id"]): row for row in csv.DictReader(source)}
+    rules = RULES.validate_json(rules_path().read_bytes())
+    for service_id, by_condition in rules.items():
+        for cond_id, rule in by_condition.items():
+            text = rows[service_id, cond_id]["text"]
+            assert rule.condition_sha256 == hashlib.sha256(text.encode()).hexdigest()
+
+    service_ids = sorted({service_id for service_id, _ in rows})
+    conditions = check(service_ids, {})
+    assert {(service_id, item.cond_id) for service_id, items in conditions.items() for item in items} == rows.keys()
+    for service_id, items in conditions.items():
+        for item in items:
+            row = rows[service_id, item.cond_id]
+            assert item.status == "unknown"
+            assert (item.question, item.fact, item.basis, item.basis_text, item.source_url, item.checked_at) == (
+                row["question"], row["fact"], row["basis"], row["basis_text"], row["source_url"], row["checked_at"],
+            )
+
+    def status(service_id, cond_id, facts):
+        return next(item.status for item in check([service_id], facts)[service_id] if item.cond_id == cond_id)
+
+    at_boundary = {"recognized_household_income_pct": {"value": 48, "unit": "percent"}}
+    assert status("WLF00003201", "C01", at_boundary) == "met"
+    assert status("WLF00001132", "C01", at_boundary) == "not_met"
+    assert status("WLF00003180", "C02", at_boundary) == "unknown"
+    assert status("WLF00003201", "C01", {"income": 0}) == "unknown"
+    assert status("WLF00003201", "C01", {"recognized_household_income_pct": 48}) == "unknown"
+    assert status("MANUAL-SEOUL-HOUSING-VOUCHER", "C02", {"rental_deposit": {"value": -1, "unit": "KRW"}}) == "unknown"
+    assert status("MANUAL-SEOUL-HOUSING-VOUCHER", "C05", {
+        "max_vehicles_owned_by_household_member": {"value": 2, "unit": "vehicles"},
+    }) == "not_met"
+    assert status("WLF00003180", "C03", {"assets": 0}) == "unknown"
+
+
 def test_changed_condition_text_disables_a_stale_rule(graph_catalog, tmp_path, monkeypatch):
     import hashlib
     import json

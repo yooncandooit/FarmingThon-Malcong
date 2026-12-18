@@ -1,0 +1,79 @@
+{
+  "MANUAL-SEOUL-HOUSING-VOUCHER": {
+    "C02": {
+      "condition_sha256": "4895e00c06e5996d619aacd7b870c083cb1121806589a4c440496fedc4ed9cb6",
+      "fact": "rental_deposit",
+      "op": "lte",
+      "unit": "KRW",
+      "value": 165000000
+    },
+    "C03": {
+      "condition_sha256": "2164cb5d313cc7e261e90a091745c2b0a871cf3c81a4663d6832b14d1f584078",
+      "fact": "seoul_voucher_assessed_income_pct",
+      "op": "lte",
+      "unit": "percent",
+      "value": 60
+    },
+    "C05": {
+      "condition_sha256": "1b8f55438d89c73dbaa88c068e747b6d8e3bdcd63b16036d4766275038e84169",
+      "fact": "max_vehicles_owned_by_household_member",
+      "op": "lt",
+      "unit": "vehicles",
+      "value": 2
+    }
+  },
+  "WLF00000917": {
+    "C02": {
+      "condition_sha256": "1286efc8170a3f0736b906eadd00846db2b398e2ea74fd7058acaa6a22a32bcf",
+      "fact": "emergency_household_income_pct",
+      "op": "lte",
+      "unit": "percent",
+      "value": 75
+    }
+  },
+  "WLF00001132": {
+    "C01": {
+      "condition_sha256": "e1484b1ecfa4d578e547d1a8cf5df13a03a0dd52693bb913587b346329ffcaea",
+      "fact": "recognized_household_income_pct",
+      "op": "lte",
+      "unit": "percent",
+      "value": 32
+    }
+  },
+  "WLF00003179": {
+    "C03": {
+      "condition_sha256": "1286efc8170a3f0736b906eadd00846db2b398e2ea74fd7058acaa6a22a32bcf",
+      "fact": "emergency_household_income_pct",
+      "op": "lte",
+      "unit": "percent",
+      "value": 75
+    }
+  },
+  "WLF00003180": {
+    "C02": {
+      "condition_sha256": "1286efc8170a3f0736b906eadd00846db2b398e2ea74fd7058acaa6a22a32bcf",
+      "fact": "emergency_household_income_pct",
+      "op": "lte",
+      "unit": "percent",
+      "value": 75
+    }
+  },
+  "WLF00003201": {
+    "C01": {
+      "condition_sha256": "c00057dd322f6ef058bcc12fca6cb1a20b40cb57577a9f3a6c8297433c4b86be",
+      "fact": "recognized_household_income_pct",
+      "op": "lte",
+      "unit": "percent",
+      "value": 48
+    }
+  },
+  "WLF00004661": {
+    "C04": {
+      "condition_sha256": "4596a8f01ad13b488b1a7a48f98938c4a41e76d3cfccf52a28cc26cdd71b6410",
+      "fact": "youth_household_income_pct",
+      "op": "lte",
+      "unit": "percent",
+      "value": 60
+    }
+  }
+}
