@@ -180,65 +180,6 @@ def test_assistant_history_does_not_set_no_call():
     assert evs[-1]["state"]["noCall"] is False
 
 
-def test_urgent_ends_before_llm(monkeypatch):
-    # 시연 강제 실패를 켜도 긴급 경로는 LLM 턴을 만들지 않는다(절대 규칙 1·4)
-    def no_llm(*a, **k):
-        raise AssertionError("긴급 턴에서 LLM 경로에 들어감")
-
-    monkeypatch.setattr(llm_client.LLMTurn, "for_request", no_llm)
-    evs = events(
-        "지금 칼을 들고 있어요",
-        history=[{"role": "user", "text": "옆방에 있어서 전화는 못 해요"}],
-        demo={"demoMode": True, "forceLlmFail": True},
-        state=HOUSING_STATE,
-    )
-    assert [e["type"] for e in evs] == ["crisis", "cards", "done"]
-    assert evs[0]["crisis"] == {"level": "urgent", "category": "weapon", "noCall": True}
-    assert evs[-1]["state"]["noCall"] is True
-    assert evs[-1]["meta"]["llmCalls"] == 0
-    emergency, document = evs[1]["cards"]
-    assert emergency["type"] == "emergency"
-    assert [(c["kind"], c["phone"]) for c in emergency["channels"]] == [
-        ("chat", None), ("sms", "112"), ("call", "112"), ("call", "1366"),
-    ]
-    assert emergency["channels"][0]["url"] == "https://www.women1366.kr/?menuno=229"
-    assert document["type"] == "document"
-
-
-@pytest.mark.parametrize(
-    "text, category, channels",
-    [
-        ("지금 칼을 들고 있어요", "weapon", [("sms", "112"), ("call", "112"), ("chat", None), ("call", "1366")]),
-        ("불을 지르겠다고 해요", "arson", [("sms", "112"), ("call", "112")]),
-        ("지금 집에 불이 났어요. 소리 내면 안 돼요", "fire", [("sms", "119"), ("call", "119")]),
-        ("죽고 싶어요", "self_harm", [("call", "109"), ("chat", None), ("call", "1366")]),
-    ],
-)
-def test_urgent_card_channels_by_category(text, category, channels):
-    evs = events(text)
-    assert evs[0]["crisis"]["category"] == category
-    assert evs[1]["cards"][0]["type"] == "emergency"
-    assert [(c["kind"], c["phone"]) for c in evs[1]["cards"][0]["channels"]] == channels
-
-
-def test_crisis_event_has_no_internal_fields():
-    evs = events("같이 사는 사람이 제 카드를 가지고 있고, 돈 쓰면 계속 따져요")
-    assert set(evs[0]["crisis"]) == {"level", "category", "noCall"}  # 매칭 표현·유형 노출 없음(절대 규칙 7)
-
-
-def test_no_call_kept_from_history_and_state():
-    from_history = events("서류는 뭐가 필요해요?", history=[{"role": "user", "text": "옆방에 있어서 전화는 못 해요"}])
-    assert from_history[0]["crisis"]["noCall"] and from_history[-1]["state"]["noCall"]
-    from_state = events("서류는 뭐가 필요해요?", state={"noCall": True})
-    assert from_state[0]["crisis"]["noCall"] and from_state[-1]["state"]["noCall"]
-
-
-def test_assistant_history_does_not_set_no_call():
-    evs = events("서류는 뭐가 필요해요?", history=[{"role": "assistant", "text": "전화는 못 해요"}])
-    assert evs[0]["crisis"]["noCall"] is False
-    assert evs[-1]["state"]["noCall"] is False
-
-
 def test_force_fail_ignored_outside_demo_mode(monkeypatch):
     monkeypatch.setattr(llm_client, "get_settings", lambda: demo_settings(False))
     evs = events(STEP_3, state=HOUSING_STATE, demo={"demoMode": True, "forceLlmFail": True})
@@ -398,16 +339,6 @@ def test_partial_agent_failure_keeps_ai_result(monkeypatch):
     safety = next(card for card in evs[-2]["cards"] if card["type"] == "safety")
     assert safety["firstSentenceIsFallback"] is True
     assert safety["firstSentence"] == "상담받고 싶은 일이 있는데 지금은 전화하기 어려워요."
-
-
-def test_empty_search_completes_without_fabricated_cards(monkeypatch):
-    monkeypatch.setattr(chat_pipeline, "find_candidates", lambda *_: [])
-    evs = events("안녕하세요")
-    assert [event["type"] for event in evs] == ["crisis", "cards", "cards", "done"]
-    assert evs[1]["cards"] == evs[2]["cards"] == []
-    assert evs[-1]["retryHint"] is False
-    assert evs[-1]["state"]["docServiceId"] is None
-    assert evs[-1]["meta"]["llmCalls"] == 1
 
 
 def test_empty_search_completes_without_fabricated_cards(monkeypatch):
