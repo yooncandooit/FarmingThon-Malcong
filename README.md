@@ -57,7 +57,7 @@
 - [7. 실행 방법](#7-실행-방법)
   - [7.1 커밋 규칙](#71-커밋-규칙)
 - [8. 디렉토리 구조](#8-디렉토리-구조)
-- [9. 팀 소개](#9-팀-소개)
+- [9. Team. 복지니 소개](#9-team-복지니-소개)
 
 ---
 
@@ -273,7 +273,7 @@ git config core.hooksPath .githooks
 
 ---
 
-## 9. 팀 소개
+## 9. Team. 복지니 소개
 
 | <a href="https://github.com/dvin-22"><img src="https://github.com/dvin-22.png" width="120px;" alt="김다인"/></a> | <a href="https://github.com/dongchan0105"><img src="https://github.com/dongchan0105.png" width="120px;" alt="김동찬"/></a> | <a href="https://github.com/yooncandooit"><img src="https://github.com/yooncandooit.png" width="120px;" alt="김윤지"/></a> | <a href="https://github.com/yeonthusiast"><img src="https://github.com/yeonthusiast.png" width="120px;" alt="하승연"/></a> |
 | :---: | :---: | :---: | :---: |
