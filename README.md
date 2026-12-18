@@ -24,7 +24,7 @@ git config core.hooksPath .githooks
 
 - 타입: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `data`(공공데이터 추가와 정제)
 - 설명은 한국어로, 첫 줄은 72자 미만으로 써요.
-- AI 출처(`Co-Authored-By` 줄, "Generated with Claude Code" 등)는 남기지 않아요.
+- AI 출처(`Co-Authored-By` 줄, 자동 생성 문구 등)는 남기지 않아요.
 
 ## 실행
 

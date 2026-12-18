@@ -46,8 +46,8 @@
 - **패키지**: `backend/pyproject.toml`(PEP 621)로 의존성을 적는다. uv 미설치 환경은 `python -m venv` + `pip install -e ".[dev]"`로 같은 파일을 쓴다(TODO 결정#G2).
 
 ## LLM 연결 (이슈 #5, 2026-12-18)
-- 대회 LLM = **OpenRouter**(OpenAI 호환 `/chat/completions`, Bearer 인증). 키 하나로 Claude·GPT·Gemini, 모델 ID만 바꾼다.
-- 환경변수: `LLM_API_KEY`(명세서 이름 유지, 운영진 안내의 `OPENROUTER_API_KEY` 대신), `LLM_BASE_URL`(기본 `https://openrouter.ai/api/v1`), `LLM_MODEL`(기본 `anthropic/claude-haiku-5.5` — 크레딧·지연 우선, evals 결과로 조정), `LLM_JSON_MODE`(`json_schema`|`json_object`|`none`), `DEMO_MODE`.
+- 대회 LLM = **OpenRouter**(OpenAI 호환 `/chat/completions`, Bearer 인증). 키 하나로 여러 회사의 모델을 쓰고, 모델 ID만 바꾼다.
+- 환경변수: `LLM_API_KEY`(명세서 이름 유지, 운영진 안내의 `OPENROUTER_API_KEY` 대신), `LLM_BASE_URL`(기본 `https://openrouter.ai/api/v1`), `LLM_MODEL`(기본값은 크레딧·지연 우선으로 고르고 evals 결과로 조정), `LLM_JSON_MODE`(`json_schema`|`json_object`|`none`), `DEMO_MODE`.
 - 키는 기존 규칙(절대 규칙 10)대로 팀 공유 `.env`에 둔다. 운영진 안내는 "GitHub 업로드 금지"라 **공개 전환 전 이력 삭제·키 재발급은 필수**이고, 노출 시 운영진에 바로 알린다.
 - `llm_client`: 턴당 호출 상한 4(**파싱 실패 재시도도 1회로 센다** — `meta.llmCalls` = 실제 API 호출 수 = 크레딧), 타임아웃 8초, 재시도 1회(파싱 실패·429·5xx, 타임아웃은 재시도하지 않음), 실패는 예외 대신 `LLMResult(ok=False, reason)`.
 - 강제 실패: `DEMO_MODE=1`일 때만 요청의 `demo.forceLlmFail`을 따른다.
