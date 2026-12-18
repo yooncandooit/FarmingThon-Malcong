@@ -195,7 +195,29 @@ def test_urgent_ends_before_llm(monkeypatch):
     assert evs[0]["crisis"] == {"level": "urgent", "category": "weapon", "noCall": True}
     assert evs[-1]["state"]["noCall"] is True
     assert evs[-1]["meta"]["llmCalls"] == 0
-    assert any(c["type"] == "document" for c in evs[1]["cards"])
+    emergency, document = evs[1]["cards"]
+    assert emergency["type"] == "emergency"
+    assert [(c["kind"], c["phone"]) for c in emergency["channels"]] == [
+        ("chat", None), ("sms", "112"), ("call", "112"), ("call", "1366"),
+    ]
+    assert emergency["channels"][0]["url"] == "https://www.women1366.kr/?menuno=229"
+    assert document["type"] == "document"
+
+
+@pytest.mark.parametrize(
+    "text, category, channels",
+    [
+        ("지금 칼을 들고 있어요", "weapon", [("sms", "112"), ("call", "112"), ("chat", None), ("call", "1366")]),
+        ("불을 지르겠다고 해요", "arson", [("sms", "112"), ("call", "112")]),
+        ("지금 집에 불이 났어요. 소리 내면 안 돼요", "fire", [("sms", "119"), ("call", "119")]),
+        ("죽고 싶어요", "self_harm", [("call", "109"), ("chat", None), ("call", "1366")]),
+    ],
+)
+def test_urgent_card_channels_by_category(text, category, channels):
+    evs = events(text)
+    assert evs[0]["crisis"]["category"] == category
+    assert evs[1]["cards"][0]["type"] == "emergency"
+    assert [(c["kind"], c["phone"]) for c in evs[1]["cards"][0]["channels"]] == channels
 
 
 def test_crisis_event_has_no_internal_fields():

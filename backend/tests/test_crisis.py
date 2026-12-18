@@ -28,7 +28,7 @@ JIEUN_STEP3 = "근데 같이 사는 사람이 제 카드를 가지고 있고, �
         ("누가 미행하는 것 같아요", "stalking"),
         ("아이를 때려요", "child"),
         ("문을 부수고 들어오려고 해요", "break_in"),
-        ("불을 지르려고 해요", "break_in"),
+        ("불을 지르려고 해요", "arson"),
         ("지금 때리려고 해요", "ongoing"),
         ("지금 협박당하고 있어요", "ongoing"),
         ("협박을 당하고 있어요", "ongoing"),
@@ -59,6 +59,46 @@ def test_spacing_and_punctuation_variants():
 
 def test_urgent_wins_over_self_harm():
     assert detect("죽고 싶은데 지금 칼을 들고 있어요").category == "weapon"
+
+
+@pytest.mark.parametrize(
+    "text, category",
+    [
+        ("현관 앞을 가로막고 서 있어요", "confine"),
+        ("밖에 나가면 문을 잠그겠다고 했어요", "confine"),
+        ("예전에 미행했어요. 지금 다시 미행하고 있어요", "stalking"),
+        ("예전에도 미행했고 지금도 미행해요", "stalking"),
+        ("어제부터 저를 미행해요", "stalking"),
+        ("저를 따라오겠다고 했어요", "stalking"),
+        ("현관문을 부술 거라고 했어요", "break_in"),
+        ("작년에 집에 불을 질렀어요", "arson"),
+        ("지금 집에 불이 났어요", "fire"),
+        ("현관에 불을 붙였고 불길이 번지고 있어요", "fire"),
+        ("지금 건물에서 화재가 발생했어요", "fire"),
+        ("작년에 집에 불이 났고 지금도 불이 번져요", "fire"),
+    ],
+)
+def test_reviewed_urgent_boundaries(text, category):
+    d = detect(text)
+    assert (d.level, d.category) == ("urgent", category)
+
+
+@pytest.mark.parametrize(
+    "text, kind",
+    [
+        ("예전에 방에 가뒀지만 지금은 안전해요", "isolation"),
+        ("방에 가둔 적이 있어요", "isolation"),
+        ("밖에 못 나가게 말로 막아요", "isolation"),
+        ("지난달에 저를 미행했어요", "stalking"),
+        ("미행당한 적이 있어요", "stalking"),
+        ("어제 따라왔어요", "stalking"),
+        ("그때 현관문을 부쉈어요", "physical"),
+        ("문을 부순 적이 있어요", "physical"),
+    ],
+)
+def test_reviewed_concern_boundaries(text, kind):
+    d = detect(text)
+    assert d.level == "concern" and kind in d.types
 
 
 @pytest.mark.parametrize(
@@ -127,6 +167,9 @@ def test_concern(text, kind):
         "주민센터 위치를 확인해 주세요",
         "집주인 허락을 받아야 전입신고가 되나요",
         "전남편이 양육비를 안 줘서 연락했어요",
+        "지난달에 집에 불이 났어요. 지금은 지원 서류를 문의해요",
+        "집에 불이 난 적이 있어요. 지금은 안전해요",
+        "집에 불이 난 건 아니에요. 난방비를 문의해요",
     ],
 )
 def test_none(text):
