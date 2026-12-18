@@ -194,7 +194,7 @@
 | AI | LangGraph 1.3 | 총괄, 생계, 법률, 검토 에이전트의 순서와 분기 |
 | Search | ONNX Runtime (multilingual-e5-small), NumPy 2 | 이용자의 말과 지원 내용의 의미 비교 |
 | Privacy | KoELECTRA 이름 NER | 대화 속 이름 가리기 |
-| Database | SQLite (읽기 전용) | 복지서비스, 기관, 지식 그래프 저장 |
+| Database | SQLite (읽기 전용) | 복지서비스, 기관 저장 |
 | External API | Kakao Map API, Web Speech API | 가까운 기관 지도 표시, 말로 입력 |
 | Evaluation, Lint | pytest, ESLint 10, Prettier 3 | 단위 테스트, 시험 문장 측정, 화면 코드 검사 |
 
