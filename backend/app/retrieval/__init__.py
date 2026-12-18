@@ -1,6 +1,6 @@
 """Local welfare service retrieval."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
 import unicodedata
 from typing import Literal
@@ -8,10 +8,10 @@ from typing import Literal
 from .catalog import Service, load_services
 
 Domain = Literal["livelihood", "legal"]
-Mode = Literal["keyword", "semantic", "semantic+kg"]
+Mode = Literal["keyword", "semantic", "semantic+kg", "full"]
 ConditionStatus = Literal["met", "unknown", "not_met"]
 
-MODES = ("keyword", "semantic", "semantic+kg",)
+MODES = ("keyword", "semantic", "semantic+kg", "full")
 LIMIT = 5
 DOMAIN_TAGS = {
     "livelihood": {"생활지원", "주거"},
@@ -88,7 +88,7 @@ def _keyword(query: str, services: list[Service]) -> list[Candidate]:
     return sorted(candidates, key=lambda item: (-item.score, item.service_id))[:LIMIT]
 
 
-def search(query: str, domain: Domain, facts: dict, mode: Mode = "keyword") -> list[Candidate]:
+def search(query: str, domain: Domain, facts: dict, mode: Mode = "full") -> list[Candidate]:
     if domain not in DOMAIN_TAGS:
         raise ValueError(f"Unknown search domain: {domain!r}")
     if mode not in MODES:
@@ -116,4 +116,9 @@ def search(query: str, domain: Domain, facts: dict, mode: Mode = "keyword") -> l
         _candidate(service, (*paths.get(service.service_id, ("의미 유사도",)), service.name), score)
         for service, score in ranked[:LIMIT]
     ]
+    if mode == "full":
+        from .conditions import check
+
+        conditions = check([candidate.service_id for candidate in results], facts)
+        return [replace(candidate, conditions=conditions.get(candidate.service_id, ())) for candidate in results]
     return results

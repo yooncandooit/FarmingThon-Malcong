@@ -119,3 +119,44 @@ def test_graph_path_boosts_curated_matches_only(graph_catalog):
     assert graph[0].reason_path == ("월세가 부담된다", "주거비 부담", "주거비 지원", "기초 주거 안내")
     other = search("아무 표현도 안 맞아요", "livelihood", {}, "semantic+kg")
     assert [candidate.service_id for candidate in other] == ["01", "02", "03"]
+
+
+def test_full_checks_explicit_facts_without_removing_candidates(graph_catalog, tmp_path, monkeypatch):
+    import json
+
+    rule_path = tmp_path / "rules.json"
+    monkeypatch.setenv("MALCONG_CONDITION_RULES", str(rule_path))
+    rule_path.write_text(json.dumps({"02": {
+        "a": {"fact": "test_amount", "op": "lte", "value": 100, "unit": "test_unit"},
+        "b": {"fact": "test_flag", "op": "eq", "value": True},
+    }}))
+    query = "이번 달 월세가 부담돼요"
+    facts = {"test_amount": {"value": 0, "unit": "test_unit"}, "test_flag": False}
+    results = search(query, "livelihood", facts, "full")
+    assert [candidate.service_id for candidate in results] == ["02", "01", "03"]
+    assert [condition.status for condition in results[0].conditions] == ["met", "not_met", "unknown"]
+    assert results[0].conditions[0].question == "금액이 얼마인가요?"
+    assert results[0].conditions[0].is_income_asset
+    assert not search(query, "livelihood", facts, "semantic+kg")[0].conditions
+
+    for fact in (None, "0", {"value": 0, "unit": "wrong"}, {"value": 0, "unit": "test_unit", "conflicted": True}):
+        result = search(query, "livelihood", {"test_amount": fact, "test_flag": 0}, "full")
+        assert [condition.status for condition in result[0].conditions] == ["unknown"] * 3
+
+
+def test_changed_condition_text_disables_a_stale_rule(graph_catalog, tmp_path, monkeypatch):
+    import hashlib
+    import json
+
+    from app.retrieval.conditions import check
+
+    path = tmp_path / "rules.json"
+    monkeypatch.setenv("MALCONG_CONDITION_RULES", str(path))
+    path.write_text(json.dumps({"02": {"b": {
+        "fact": "test_flag", "op": "eq", "value": True,
+        "condition_sha256": hashlib.sha256("테스트 상태 조건".encode()).hexdigest(),
+    }}}), encoding="utf-8")
+    assert check(["02"], {"test_flag": True})["02"][1].status == "met"
+    with sqlite3.connect(graph_catalog) as db:
+        db.execute("UPDATE support_condition SET text = ? WHERE service_id = '02' AND cond_id = 'b'", ("바뀐 조건",))
+    assert check(["02"], {"test_flag": True})["02"][1].status == "unknown"
