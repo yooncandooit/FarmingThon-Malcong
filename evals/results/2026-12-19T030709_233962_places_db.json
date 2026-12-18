@@ -1,0 +1,23 @@
+{
+  "set": "places",
+  "mode": "db",
+  "run_at": "2026-12-19T03:07:09",
+  "code": {
+    "commit": "a64280a7f0995a8c09f646a0b779d223d5a6cb78",
+    "dirty": false
+  },
+  "fingerprints": {
+    "db_sha256": "324ddc32899b681bb580c43a772874abe4023389b4ff166699847257f958d3b4"
+  },
+  "checked": {
+    "community_centers": 427,
+    "police_stations": 1281,
+    "counseling_centers": 28,
+    "services": 562,
+    "doc_cards": 4
+  },
+  "n": 2302,
+  "errors": 0,
+  "failed_ids": [],
+  "failed": []
+}
