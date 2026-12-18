@@ -1,0 +1,126 @@
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  --color-pea-50: #f8fde9;
+  --color-pea-100: #effbcb;
+  --color-pea-200: #e2f69f;
+  --color-pea-400: #c3ee4b;
+  --color-pea-500: #b0de33;
+  --color-pea-600: #7fa81a;
+  --color-pea-700: #4d7010;
+
+  --color-gray-25: #fafbf7;
+  --color-gray-50: #f4f6f0;
+  --color-gray-100: #ebeee6;
+  --color-gray-200: #dce0d5;
+  --color-gray-300: #c4c9bc;
+  --color-gray-500: #7a7f73;
+  --color-gray-800: #2c2f29;
+  --color-gray-900: #1c1e1a;
+
+  --color-emergency-50: #fdeeec;
+  --color-emergency-600: #c62a1f;
+  --color-emergency-700: #a52219;
+
+  --color-notice-50: #fff2a8;
+
+  --color-gap-100: #ffea80;
+
+  --color-graph-expression: #eda100;
+  --color-graph-meaning: #4d7010;
+  --color-graph-need: #2a78d6;
+  --color-graph-service: #e87ba4;
+
+  --color-wood-300: #c8935f;
+  --color-wood-400: #b07a47;
+  --color-wood-600: #966234;
+
+  --color-portal-50: #f4f6fb;
+  --color-portal-100: #ecf0f3;
+  --color-portal-200: #dde1ea;
+  --color-portal-600: #3f5fcf;
+  --color-portal-700: #7459e6;
+
+  --color-focus: #2f6fed;
+
+  --font-sans:
+    var(--font-pretendard), 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
+
+  --text-headline: 2.5rem;
+  --text-headline--line-height: 1.25;
+  --text-headline--letter-spacing: -0.04em;
+  --text-logo: 2.125rem;
+  --text-logo--line-height: 1.2;
+  --text-logo--letter-spacing: -0.04em;
+  --text-display: 1.75rem;
+  --text-display--line-height: 1.25;
+  --text-display--letter-spacing: -0.035em;
+  --text-title-lg: 1.375rem;
+  --text-title-lg--line-height: 1.3;
+  --text-title-lg--letter-spacing: -0.03em;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.35;
+  --text-title--letter-spacing: -0.03em;
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.5;
+  --text-body-lg--letter-spacing: -0.02em;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.45;
+  --text-body--letter-spacing: -0.02em;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: -0.015em;
+
+  --text-badge: 0.75rem;
+  --text-badge--line-height: 1;
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2.5rem;
+
+  --shadow-float: 0 8px 24px -8px rgb(31 58 14 / 0.18);
+
+  --shadow-portal: 0 10px 22px -8px rgb(63 95 207 / 0.45);
+
+  --shadow-clipboard:
+    inset 0 2px 1px rgb(255 236 210 / 0.55), inset 0 -3px 3px rgb(84 48 18 / 0.35),
+    0 14px 28px -14px rgb(84 48 18 / 0.55);
+  --shadow-paper: 0 1px 2px rgb(84 48 18 / 0.35), 0 6px 14px -6px rgb(84 48 18 / 0.5);
+
+  --breakpoint-2xs: 22.5rem;
+  --breakpoint-xs: 30rem;
+
+  --container-portal: 74.5rem;
+
+  --spacing-malkong: 72px;
+  --spacing-toggle: 32px;
+  --spacing-toggle-option: 28px;
+  --text-toggle-sm: 12px;
+  --text-toggle-lg: 18px;
+
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-fade-in-up: fade-in-up 0.25s ease-out both;
+  --animate-bob: bob 2.4s ease-in-out infinite;
+  --animate-breathe: breathe 3.2s ease-in-out infinite;
+  --animate-shadow-breathe: shadow-breathe 3.2s ease-in-out infinite;
+
+  --animate-mk-blink: mk-blink 4.8s linear infinite;
+  --animate-mk-glance: mk-glance 9s ease-in-out infinite;
+  --animate-mk-sprout: mk-sprout 3.6s ease-in-out infinite;
+  --animate-mk-talk: mk-talk 0.3s ease-in-out 6;
+
+  --animate-mk-nod: mk-nod 3.4s ease-in-out infinite;
+  --animate-mk-ponder: mk-ponder 4.4s ease-in-out infinite;
+  --animate-mk-rock: mk-rock 3.8s ease-in-out infinite;
+  --animate-mk-hop: mk-hop 2.6s ease-in-out infinite;
+  --animate-mk-shadow-hop: mk-shadow-hop 2.6s ease-in-out infinite;
+  --animate-mk-droop: mk-droop 5s ease-in-out infinite;
+
+  --animate-mk-pop: mk-pop 0.42s ease-out;
+  --animate-mk-squish: mk-squish 0.7s ease-out;
+}

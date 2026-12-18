@@ -1,0 +1,14 @@
+table,id,address,source_url,checked_at,author,reviewer,reason
+police_stations,133,서울특별시 중랑구 동일로 566,https://www.smpa.go.kr/user/nd57828.do,2026-12-19,자동 수집,자동 대조(공식 안내 대조),관할 경찰서에서 원본 주소 유지 확인
+police_stations,199,서울특별시 양천구 지양로 55,https://smpa.go.kr/user/nd35553.do,2026-12-19,자동 수집,자동 대조(공식 안내 대조),관할 경찰서는 55로 안내. 검색에 잡히는 55-1의 좌표는 배제
+police_stations,51,서울특별시 성북구 정릉로26길 6 (임시 청사),https://www.smpa.go.kr/user/nd87864.do,2026-12-19,자동 수집,자동 대조(공식 안내 대조),관할 경찰서가 안내하는 임시 청사로 보정
+police_stations,59,서울특별시 동대문구 약령시로21가길 9,https://www.smpa.go.kr/user/nd96649.do,2026-12-19,자동 수집,자동 대조(공식 안내 대조),관할 경찰서 최신 안내의 건물번호 반영
+police_stations,96,서울특별시 동작구 등용로14길 40,https://www.smpa.go.kr/user/nd14772.do,2026-12-19,자동 수집,자동 대조(공식 안내 대조),관할 경찰서의 노량진지구대 신청사 주소 확인
+welfare_facilities,W0535,서울특별시 구로구 우마2길 35 가족통합지원센터,https://www.guro.go.kr/www/contents.do?key=2375,2026-12-19,자동 수집,자동 대조(공식 안내 대조),W0535 원본 영문 상세주소의 건물번호 35와 구청의 가족통합지원센터 주소 일치
+welfare_facilities,W1092,서울특별시 송파구 양산로 5 2층,https://songpa.familynet.or.kr/center/lay1/program/S295T315C321/center_info/view.do,2026-12-19,자동 수집,자동 대조(공식 안내 대조),운영기관의 대표 주소인 1센터 확인
+welfare_facilities,W2204,서울특별시 구로구 우마2길 35 가족통합지원센터 2·3층,https://gurofc.familynet.or.kr/center/lay1/program/S295T315C321/center_info/view.do,2026-12-19,자동 수집,자동 대조(공식 안내 대조),층 표기와 빠진 건물번호 구분
+welfare_facilities,W2343,서울특별시 강남구 개포로 617-8 강남구가족센터 4층,https://www.gangnam.go.kr/contents/welfare_facilities/1/view.do?mid=ID06_041605,2026-12-19,자동 수집,자동 대조(공식 안내 대조),현 센터 도로명 건물번호 확인
+welfare_facilities,Z0473,서울특별시 동대문구 청계천로 521 다사랑행복센터 5층,https://www.ddm.go.kr/www/contents.do?key=704,2026-12-19,자동 수집,자동 대조(공식 안내 대조),도로명 건물번호와 방문 층 확인
+welfare_facilities,Z5210,서울특별시 성동구 청계천로 506,https://omni.or.kr/facility,2026-12-19,자동 수집,자동 대조(공식 안내 대조),같은 건물 입주기관 안내와 도로명주소 번호 506 일치. 구청 페이지는 508로 표기
+welfare_facilities,Z5222,서울특별시 중랑구 봉화산로 153,https://snwc.or.kr/01_about/sub_05.php,2026-12-19,자동 수집,자동 대조(공식 안내 대조),기관의 공식 도로명 주소 확인
+welfare_facilities,Z5307,서울특별시 동대문구 한천로18길 48,https://www.jang-an.or.kr/main/sub.html?pageCode=9,2026-12-19,자동 수집,자동 대조(공식 안내 대조),중복 도로명 제거 및 건물번호 확인
