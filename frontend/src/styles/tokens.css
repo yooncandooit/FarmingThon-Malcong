@@ -25,13 +25,6 @@
 
   --color-notice-50: #fff2a8;
 
-  --color-gap-100: #ffea80;
-
-  --color-graph-expression: #eda100;
-  --color-graph-meaning: #4d7010;
-  --color-graph-need: #2a78d6;
-  --color-graph-service: #e87ba4;
-
   --color-wood-300: #c8935f;
   --color-wood-400: #b07a47;
   --color-wood-600: #966234;
@@ -40,7 +33,6 @@
   --color-portal-100: #ecf0f3;
   --color-portal-200: #dde1ea;
   --color-portal-600: #3f5fcf;
-  --color-portal-700: #7459e6;
 
   --color-focus: #2f6fed;
 
@@ -51,9 +43,6 @@
   --text-headline: 2.5rem;
   --text-headline--line-height: 1.25;
   --text-headline--letter-spacing: -0.04em;
-  --text-logo: 2.125rem;
-  --text-logo--line-height: 1.2;
-  --text-logo--letter-spacing: -0.04em;
   --text-display: 1.75rem;
   --text-display--line-height: 1.25;
   --text-display--letter-spacing: -0.035em;
@@ -85,8 +74,6 @@
 
   --shadow-float: 0 8px 24px -8px rgb(31 58 14 / 0.18);
 
-  --shadow-portal: 0 10px 22px -8px rgb(63 95 207 / 0.45);
-
   --shadow-clipboard:
     inset 0 2px 1px rgb(255 236 210 / 0.55), inset 0 -3px 3px rgb(84 48 18 / 0.35),
     0 14px 28px -14px rgb(84 48 18 / 0.55);
@@ -97,7 +84,6 @@
 
   --container-portal: 74.5rem;
 
-  --spacing-malkong: 72px;
   --spacing-toggle: 32px;
   --spacing-toggle-option: 28px;
   --text-toggle-sm: 12px;
@@ -106,21 +92,4 @@
   --animate-fade-in: fade-in 0.2s ease-out both;
   --animate-fade-in-up: fade-in-up 0.25s ease-out both;
   --animate-bob: bob 2.4s ease-in-out infinite;
-  --animate-breathe: breathe 3.2s ease-in-out infinite;
-  --animate-shadow-breathe: shadow-breathe 3.2s ease-in-out infinite;
-
-  --animate-mk-blink: mk-blink 4.8s linear infinite;
-  --animate-mk-glance: mk-glance 9s ease-in-out infinite;
-  --animate-mk-sprout: mk-sprout 3.6s ease-in-out infinite;
-  --animate-mk-talk: mk-talk 0.3s ease-in-out 6;
-
-  --animate-mk-nod: mk-nod 3.4s ease-in-out infinite;
-  --animate-mk-ponder: mk-ponder 4.4s ease-in-out infinite;
-  --animate-mk-rock: mk-rock 3.8s ease-in-out infinite;
-  --animate-mk-hop: mk-hop 2.6s ease-in-out infinite;
-  --animate-mk-shadow-hop: mk-shadow-hop 2.6s ease-in-out infinite;
-  --animate-mk-droop: mk-droop 5s ease-in-out infinite;
-
-  --animate-mk-pop: mk-pop 0.42s ease-out;
-  --animate-mk-squish: mk-squish 0.7s ease-out;
 }
