@@ -1,5 +1,3 @@
-"""에이전트 테스트용 가짜 LLM·검색·DB. 실제 API·e5 모델·정제 DB를 쓰지 않는다."""
-
 import json
 import sqlite3
 from dataclasses import dataclass
@@ -9,7 +7,7 @@ from app.llm_client import ProviderReply
 
 
 @dataclass(frozen=True)
-class Cond:  # retrieval.Condition(#45)과 같은 필드 중 에이전트가 읽는 것
+class Cond:
     cond_id: str
     text: str
     status: str = "unknown"
@@ -18,7 +16,7 @@ class Cond:  # retrieval.Condition(#45)과 같은 필드 중 에이전트가 읽
 
 
 @dataclass(frozen=True)
-class Cand:  # retrieval.Candidate(#45)와 같은 필드 중 에이전트가 읽는 것
+class Cand:
     service_id: str
     name: str
     reason_path: tuple[str, ...]
@@ -79,11 +77,6 @@ ROLES = {prompts.SUPERVISOR: "supervisor", prompts.LIVELIHOOD: "livelihood", pro
 
 
 class RoleProvider:
-    """시스템 프롬프트로 어느 에이전트인지 보고, 그 역할의 답을 차례로 돌려준다(병렬이라 순서 대신 역할로).
-
-    답은 dict(JSON으로 바꿈)나 문자열(그대로, 깨진 JSON 시험용). 준비한 답이 떨어지면 깨진 답.
-    """
-
     def __init__(self, **replies):
         self.replies = {role: list(r) for role, r in replies.items()}
         self.seen: list[tuple[str, list[dict]]] = []

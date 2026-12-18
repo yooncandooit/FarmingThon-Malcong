@@ -1,5 +1,3 @@
-"""에이전트 그래프(#46). 지은 시나리오(persona.md 2·3단계)와 실패 경로. 가짜 LLM·검색·DB만 쓴다."""
-
 import pytest
 
 from app.agents.graph import run
@@ -57,7 +55,7 @@ async def _run(text, history, provider, conv=None, search=fake_search):
 async def test_step2_document_card_only():
     result, turn = await _run(STEP2, [], RoleProvider(supervisor=[SUP_STEP2], livelihood=[LIVE_STEP2]))
     assert result.card_plan.card_ids == ("document:WLF00003201", "support:WLF00000917")
-    assert result.first_sentence is None  # 안전 카드가 없으면 첫 문장도 없다
+    assert result.first_sentence is None
     assert result.state.doc_service_id == "WLF00003201" and not result.state.concern_raised
     assert turn.calls == 2
 
@@ -70,7 +68,7 @@ async def test_step3_safety_card_on_top_keeps_document_card():
     assert (result.first_sentence, result.first_sentence_is_fallback) == (PERSONA, False)
     assert result.state.concern_raised and result.state.no_call
     assert result.support_cards["support:WLF00001072"].reason == "돈 관리 문제도 상담할 수 있어요"
-    assert result.support_cards["support:WLF00001072"].service_name == "폭력 피해자 무료법률지원"  # DB 값
+    assert result.support_cards["support:WLF00001072"].service_name == "폭력 피해자 무료법률지원"
     assert turn.calls == 2
 
 
@@ -79,8 +77,8 @@ async def test_legal_parse_failure_uses_fixed_sentence():
     result, turn = await _run(STEP3, [STEP2], provider, conv=STEP2_STATE)
     assert (result.first_sentence, result.first_sentence_is_fallback) == (FIRST_SENTENCE_FALLBACK, True)
     assert result.card_plan.card_ids[:2] == ("safety", "document:WLF00003201")
-    assert turn.calls == 3  # 총괄 1 + 법률 1 + 재시도 1
-    assert result.llm_ok  # 일부 실패는 성공으로 본다
+    assert turn.calls == 3
+    assert result.llm_ok
 
 
 async def test_unsaid_first_sentence_uses_fixed_sentence():
@@ -119,8 +117,8 @@ async def test_concern_once_raised_stays_next_turn():
 async def test_unclear_type_asks_prewritten_question():
     sup = {"needs": [], "risk_factors": [{"item": "control", "clarity": "unclear", "evidence": "돈 문제로 자주 다퉈요"}]}
     result, _ = await _run("돈 문제로 자주 다퉈요", [], RoleProvider(supervisor=[sup]))
-    assert "safety" not in result.card_plan.card_ids  # 모호한 유형만으로는 안전 카드를 올리지 않는다
-    assert result.followup_question == FOLLOWUP_QUESTIONS["control"]  # 07 §2-3 문장 그대로
+    assert "safety" not in result.card_plan.card_ids
+    assert result.followup_question == FOLLOWUP_QUESTIONS["control"]
 
 
 async def test_no_card_turn_asks_no_card_question():
@@ -134,8 +132,8 @@ async def test_supervisor_drops_types_without_evidence_or_outside_list():
     sup = {
         "needs": ["livelihood"],
         "risk_factors": [
-            {"item": "physical", "clarity": "clear", "evidence": "맞았어요"},  # 말한 적 없음
-            {"item": "gambling", "clarity": "clear", "evidence": "월세가 부담돼요"},  # 목록 밖
+            {"item": "physical", "clarity": "clear", "evidence": "맞았어요"},
+            {"item": "gambling", "clarity": "clear", "evidence": "월세가 부담돼요"},
         ],
     }
     result, _ = await _run(STEP2, [], RoleProvider(supervisor=[sup], livelihood=[LIVE_STEP2]))
@@ -171,13 +169,13 @@ def test_reviewer_is_deterministic_and_drops_bad_output():
     args = (out, CANDIDATES, fake_db())
     first = review(*args, doc_service_id="WLF00003201")
     assert first == review(*args, doc_service_id="WLF00003201")
-    assert list(first.picks) == ["WLF00003201", "WLF00001072", "WLF00001084"]  # 법률 실패 → 후보 위에서부터
+    assert list(first.picks) == ["WLF00003201", "WLF00001072", "WLF00001084"]
     pick = first.picks["WLF00003201"]
-    assert pick.reason is None and pick.next_action is None  # 번호·제도 이름 섞인 문장은 비움
+    assert pick.reason is None and pick.next_action is None
     income, renting = pick.conditions
-    assert income.status == "unknown"  # 소득 조건은 코드가 met이라 해도 unknown(결정#C4)
+    assert income.status == "unknown"
     assert renting.status == "unknown" and renting.question == "월세로 살고 계신가요?"
-    assert first.doc_service_id == "WLF00003201"  # 후보 밖 서류 id는 버리고 기존 서류 카드 유지
+    assert first.doc_service_id == "WLF00003201"
 
 
 @pytest.mark.parametrize("calls_before", [3, 4])

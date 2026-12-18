@@ -1,5 +1,3 @@
-"""첫 문장 검사(결정#C12). persona.md 3단계 문장 기준."""
-
 from app.agents.first_sentence import check_first_sentence, violations
 from app.schemas.cards import FIRST_SENTENCE_FALLBACK, FIRST_SENTENCE_FALLBACK_PLAIN
 
@@ -15,7 +13,7 @@ def test_persona_sentence_passes_as_is():
 
 
 def test_call_difficulty_needs_no_call_signal():
-    user = ["같이 사는 사람이 제 카드를 가지고 있어요."]  # 전화 이야기 없음
+    user = ["같이 사는 사람이 제 카드를 가지고 있어요."]
     draft = "같이 사는 사람이 제 카드를 가지고 있어요. 지금은 전화하기 어려워요."
     assert violations(draft, user) == ["unsaid"]
     assert violations(draft, user, no_call=True) == []
@@ -52,7 +50,7 @@ def test_assertive_word_user_said_is_allowed():
 
 
 def test_unsaid_fact_falls_back():
-    draft = "같이 사는 남편이 제 카드를 가지고 있어요. 지금은 전화하기 어려워요."  # 남편은 말한 적 없음
+    draft = "같이 사는 남편이 제 카드를 가지고 있어요. 지금은 전화하기 어려워요."
     assert violations(draft, USER, no_call=True) == ["unsaid"]
 
 
