@@ -24,7 +24,7 @@ from app.schemas.cards import SupportCard
 from app.schemas.chat import ConvState
 from app.support_cards import support_card
 
-# TODO(결정#C2): 되묻기 문장 초안(#46 댓글). 기획 담당 확인 전. 07 §2-3 unsure일 때 쓴다.
+# 결정#C2 되묻기 문장(2026-12-19 확정). 07 §2-3 unsure일 때 쓴다.
 FOLLOWUP_BY_TYPE = {
     "control": "돈을 쓰거나 카드를 쓰는 걸 다른 사람이 정하고 있나요?",
     "isolation": "누구를 만나거나 연락하는 걸 막는 사람이 있나요?",
