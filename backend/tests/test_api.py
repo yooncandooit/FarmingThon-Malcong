@@ -190,6 +190,7 @@ def test_urgent_ends_before_llm(monkeypatch):
         "지금 칼을 들고 있어요",
         history=[{"role": "user", "text": "옆방에 있어서 전화는 못 해요"}],
         demo={"demoMode": True, "forceLlmFail": True},
+        state=HOUSING_STATE,
     )
     assert [e["type"] for e in evs] == ["crisis", "cards", "done"]
     assert evs[0]["crisis"] == {"level": "urgent", "category": "weapon", "noCall": True}

@@ -178,3 +178,58 @@ def _final_cards(req: ChatRequest, detection: Detection, prepared: PreparedTurn,
                 card = previous
         hydrated.append(card)
     return hydrated, _masked_state(_set_document_state(state, hydrated))
+
+
+async def chat_events(req: ChatRequest, metrics: ChatMetrics) -> AsyncIterator[ChatEvent]:
+    with metrics.measure("crisis"):
+        detection = judge(req)
+    state = req.state.model_copy(update={
+        "no_call": detection.no_call,
+        "concern_raised": detection.level == "concern" or req.state.concern_raised,
+    })
+    yield CrisisEvent(crisis=detection.to_api())
+
+    if detection.level == "urgent":
+        with metrics.measure("first_cards"):
+            try:
+                cards = await asyncio.to_thread(_emergency_cards, req, detection, state)
+            except (sqlite3.Error, OSError, LookupError, ValueError):
+                metrics.error_code = "emergency_data_unavailable"
+                cards = [emergency_card(detection)]
+        yield CardsEvent(cards=cards)
+        yield DoneEvent(reply=URGENT_REPLY, state=state, meta=metrics.meta())
+        return
+
+    prepared = await asyncio.to_thread(_prepare, req, detection, state, metrics)
+    turn = metrics.turn = LLMTurn.for_request(req.demo)
+    turn.max_calls = min(turn.max_calls, CHAT_CALL_LIMIT)
+    if turn.force_fail:
+        prepared.cards = [_fallback_sentence(card) for card in prepared.cards]
+    yield CardsEvent(cards=prepared.cards)
+
+    result = None
+    if not turn.force_fail:
+        with metrics.measure("agents"):
+            result = await run_agent(prepared, replace(detection, matched=()), turn)
+    if result is None or turn.failures:
+        metrics.error_code = "forced" if turn.force_fail else next(iter(turn.failures), "agent_unavailable")
+        yield DoneEvent(
+            reply=AI_FAIL_REPLY if prepared.cards else AI_FAIL_NO_CARDS,
+            retry_hint=True, notice=notice_for(detection), state=prepared.state, meta=metrics.meta(),
+        )
+        return
+
+    with metrics.measure("final_cards"):
+        final_detection = replace(
+            detection,
+            level="concern" if result.state.concern_raised else detection.level,
+            types=tuple(dict.fromkeys((*detection.types, *result.clear_types))),
+        )
+        cards, final_state = await asyncio.to_thread(_final_cards, req, final_detection, prepared, result)
+    yield CardsEvent(cards=cards)
+    reply = CAUTION_REPLY if final_state.concern_raised else SUPPORT_REPLY if cards else NO_SUPPORT_REPLY
+    yield DoneEvent(
+        reply=reply, followup_question=result.followup_question,
+        quick_replies=quick_replies_for(final_detection, concern_raised=final_state.concern_raised, ai_failed=False),
+        notice=notice_for(final_detection), state=final_state, meta=metrics.meta(),
+    )
