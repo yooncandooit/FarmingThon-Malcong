@@ -1,7 +1,7 @@
 """첫 문장 검사(결정#C12). persona.md 3단계 문장 기준."""
 
 from app.agents.first_sentence import check_first_sentence, violations
-from app.schemas.cards import FIRST_SENTENCE_FALLBACK
+from app.schemas.cards import FIRST_SENTENCE_FALLBACK, FIRST_SENTENCE_FALLBACK_PLAIN
 
 STEP2 = "이번 달 월세가 부담돼요. 주민센터 가려면 뭘 챙겨야 해요?"
 STEP3 = "근데 같이 사는 사람이 제 카드를 가지고 있고, 돈 쓰면 계속 따져요. 지금 옆방에 있어서 전화는 못 해요."
@@ -29,8 +29,14 @@ def test_spaces_are_tidied():
 
 
 def test_none_or_empty_falls_back():
-    assert check_first_sentence(None, USER) == (FIRST_SENTENCE_FALLBACK, True)
-    assert check_first_sentence("   ", USER) == (FIRST_SENTENCE_FALLBACK, True)
+    assert check_first_sentence(None, USER, no_call=True) == (FIRST_SENTENCE_FALLBACK, True)
+    assert check_first_sentence("   ", USER, no_call=True) == (FIRST_SENTENCE_FALLBACK, True)
+
+
+def test_fallback_without_no_call_does_not_claim_call_difficulty():
+    sentence, fallback = check_first_sentence(None, USER)
+    assert (sentence, fallback) == (FIRST_SENTENCE_FALLBACK_PLAIN, True)
+    assert "전화" not in sentence
 
 
 def test_assertive_word_not_said_falls_back():

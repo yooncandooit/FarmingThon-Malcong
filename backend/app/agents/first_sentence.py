@@ -9,12 +9,12 @@
 
 import re
 
-from app.schemas.cards import FIRST_SENTENCE_FALLBACK
+from app.schemas.cards import first_sentence_fallback
 
 MAX_CHARS = 150
 SENTENCES = (2, 3)
 
-# TODO(결정#C12): 기본값. 이용자가 직접 쓴 단어면 허용한다. '피해'는 피해자, '가해'는 가해자도 잡는다.
+# 결정#C12 금지어(2026-12-19 확정). 이용자가 부정 없이 직접 쓴 단어면 허용한다. '피해'는 피해자, '가해'는 가해자도 잡는다.
 FORBIDDEN = ("폭력", "학대", "피해", "가해", "범죄", "신고", "폭행", "협박", "스토킹", "강요")
 
 # 이용자가 말하지 않았어도 써도 되는 상담 요청 틀. 사실을 더하지 않는 문구만 둔다.
@@ -26,7 +26,7 @@ FRAMES = (
     "도움을 받을 수 있을지 알고 싶어요",
 )
 # 통화가 어렵다는 말은 통화 불가 신호(결정#B8)가 있을 때만 틀로 허용한다(2026-12-19 김동찬 결정).
-# 신호 없이 넣으면 이용자가 말하지 않은 사실이다. 고정 문장(FALLBACK)에는 그대로 들어 있다 → 기획 확인 필요.
+# 신호 없이 넣으면 이용자가 말하지 않은 사실이다. 고정 문장도 같은 기준으로 나눈다(schemas.cards.first_sentence_fallback).
 NO_CALL_FRAMES = ("지금은 전화하기 어려워요",)
 
 _SPACE = re.compile(r"\s+")
@@ -115,5 +115,5 @@ def violations(draft: str, user_texts: list[str], *, no_call: bool = False) -> l
 def check_first_sentence(draft: str | None, user_texts: list[str], *, no_call: bool = False) -> tuple[str, bool]:
     """(보여 줄 첫 문장, 고정 문장인지). 초안이 없거나 규칙을 어기면 고정 문장."""
     if draft is None or violations(draft, user_texts, no_call=no_call):
-        return FIRST_SENTENCE_FALLBACK, True
+        return first_sentence_fallback(no_call), True
     return _SPACE.sub(" ", draft.strip()), False
