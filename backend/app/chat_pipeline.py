@@ -233,6 +233,8 @@ async def chat_events(req: ChatRequest, metrics: ChatMetrics) -> AsyncIterator[C
     reply = CAUTION_REPLY if final_state.concern_raised else SUPPORT_REPLY if cards else NO_SUPPORT_REPLY
     yield DoneEvent(
         reply=reply, followup_question=result.followup_question,
-        quick_replies=quick_replies_for(final_detection, concern_raised=final_state.concern_raised, ai_failed=False),
+        quick_replies=quick_replies_for(
+            final_detection, concern_raised=final_state.concern_raised, ai_failed=False, has_cards=bool(cards),
+        ),
         notice=notice_for(final_detection), state=final_state, meta=metrics.meta(),
     )
