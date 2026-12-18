@@ -1,5 +1,3 @@
-"""Check curated conditions against explicit structured facts."""
-
 import hashlib
 import math
 import operator

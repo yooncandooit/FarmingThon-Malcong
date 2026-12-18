@@ -1,5 +1,3 @@
-"""Build and load the offline multilingual-e5-small service index."""
-
 import hashlib
 import json
 import os

@@ -1,5 +1,3 @@
-"""Local welfare service retrieval."""
-
 from dataclasses import dataclass, replace
 import re
 import unicodedata
@@ -110,7 +108,6 @@ def search(query: str, domain: Domain, facts: dict, mode: Mode = "full") -> list
     from .graph import matching_paths
 
     paths = matching_paths(normalize(query), eligible_ids)
-    # Graph-backed candidates come first. Preserve cosine order within each group.
     ranked.sort(key=lambda item: item[0].service_id not in paths)
     results = [
         _candidate(service, (*paths.get(service.service_id, ("의미 유사도",)), service.name), score)

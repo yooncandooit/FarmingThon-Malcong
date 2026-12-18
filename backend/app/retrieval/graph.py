@@ -1,5 +1,3 @@
-"""Read verified expression-to-service paths from the curated SQLite graph."""
-
 import re
 from contextlib import closing
 

@@ -1,5 +1,3 @@
-"""Read the public service records used by every retrieval mode."""
-
 from contextlib import closing
 from dataclasses import dataclass
 
