@@ -15,14 +15,12 @@ class Turn(ApiModel):
 
 
 class PrepItems(ApiModel):
-    """준비서 항목. 총괄 에이전트가 채우고 대화 상태에 누적한다."""
 
     situation_summary: str = ""
     questions: list[str] = []
 
 
 class ConvState(ApiModel):
-    """클라이언트가 메모리에 보관하고 매 요청 그대로 보내는 누적 상태."""
 
     concern_raised: bool = False
     no_call: bool = False
@@ -52,7 +50,6 @@ class Meta(ApiModel):
 
 
 class ChatResponse(ApiModel):
-    """한 턴의 최종 결과. SSE로 보낼 때는 `app/schemas/sse.py` 이벤트로 나눠 보낸다."""
 
     crisis: Crisis
     cards: list[Card]
