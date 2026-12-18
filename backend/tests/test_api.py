@@ -410,6 +410,16 @@ def test_empty_search_completes_without_fabricated_cards(monkeypatch):
     assert evs[-1]["meta"]["llmCalls"] == 1
 
 
+def test_empty_search_completes_without_fabricated_cards(monkeypatch):
+    monkeypatch.setattr(chat_pipeline, "find_candidates", lambda *_: [])
+    evs = events("안녕하세요")
+    assert [event["type"] for event in evs] == ["crisis", "cards", "cards", "done"]
+    assert evs[1]["cards"] == evs[2]["cards"] == []
+    assert evs[-1]["retryHint"] is False
+    assert evs[-1]["state"]["docServiceId"] is None
+    assert evs[-1]["meta"]["llmCalls"] == 1
+
+
 def test_urgent_still_returns_a_fixed_card_when_database_is_unavailable(monkeypatch):
     import sqlite3
 
