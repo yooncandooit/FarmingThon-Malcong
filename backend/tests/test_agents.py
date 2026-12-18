@@ -78,6 +78,7 @@ async def test_legal_parse_failure_uses_fixed_sentence():
     assert (result.first_sentence, result.first_sentence_is_fallback) == (FIRST_SENTENCE_FALLBACK, True)
     assert result.card_plan.card_ids[:2] == ("safety", "document:WLF00003201")
     assert turn.calls == 3  # 총괄 1 + 법률 1 + 재시도 1
+    assert result.llm_ok  # 일부 실패는 성공으로 본다
 
 
 async def test_unsaid_first_sentence_uses_fixed_sentence():
@@ -95,6 +96,7 @@ async def test_supervisor_failure_still_raises_safety_card_from_rules():
 async def test_everything_broken_stays_within_budget():
     result, turn = await _run(STEP3, [STEP2], RoleProvider(), conv=STEP2_STATE)
     assert turn.calls == MAX_LLM_CALLS
+    assert not result.llm_ok
     assert result.card_plan.card_ids[0] == "safety"
     assert result.first_sentence_is_fallback
 

@@ -50,6 +50,9 @@ class AgentResult:
     clear_types: tuple[str, ...] = ()  # 안내 한 줄(notice) 고르기용. 화면에 유형을 보여 주지 않는다
     # 검토를 통과한 추천 전체(07 표 밖 포함). 카드는 card_plan만 그린다. AI 실패 때 #47이 검색 카드로 쓸 수 있다
     picks: dict[str, ReviewedPick] = field(default_factory=dict)
+    # LLM 호출이 하나라도 성공했는지. False면 규칙·검색만으로 만든 결과라 #47이 '다시 시도' 상태로 보낸다.
+    # 일부만 실패하면 True이고, 실패한 노드는 이미 대체(고정 첫 문장·검색 후보)로 채워져 있다.
+    llm_ok: bool = False
     state: ConvState = field(default_factory=ConvState)
 
 
@@ -184,5 +187,6 @@ async def run(
         followup_question=_followup(plan, reviewed),
         clear_types=tuple(final["clear_types"]),
         picks=reviewed.picks,
+        llm_ok=final.get("supervisor") is not None or any(v is not None for v in final.get("domain_out", {}).values()),
         state=conv,
     )
