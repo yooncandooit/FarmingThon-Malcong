@@ -1,0 +1,59 @@
+{
+  "crisis": { "level": "concern", "category": "concern", "noCall": true },
+  "cards": [
+    {
+      "type": "safety",
+      "id": "safety",
+      "source": { "name": "예시 데이터(목) — #10 비통화 채널 표로 교체", "checkedAt": "2026-12-18" },
+      "title": "통화 없이 전문상담 시작하기",
+      "channels": [
+        { "kind": "chat", "name": "1366 공식 채팅 열기", "phone": null, "url": "https://www.women1366.kr/?menuno=229", "hours": "365일 24시간" },
+        { "kind": "sms", "name": "112 문자신고", "phone": "112", "url": null, "hours": null },
+        { "kind": "call", "name": "1366 전화", "phone": "1366", "url": null, "hours": "24시간" }
+      ],
+      "firstSentence": "같이 사는 사람이 제 카드를 가지고 있고, 돈을 쓰면 계속 따져요. 이 상황에 대해 상담받고 싶은데 지금은 전화하기 어려워요.",
+      "firstSentenceIsFallback": false
+    },
+    {
+      "type": "document",
+      "id": "document:WLF00003201",
+      "source": { "name": "예시 데이터(목) — #10 수작업 서류 표로 교체", "checkedAt": "2026-12-18" },
+      "serviceId": "WLF00003201",
+      "serviceName": "주거급여",
+      "bringDocs": [
+        { "name": "신분증", "issueUrl": null, "note": null },
+        { "name": "임대차계약서 사본", "issueUrl": null, "note": "예시 항목" },
+        { "name": "통장 사본", "issueUrl": null, "note": "예시 항목" }
+      ],
+      "writeDocs": [
+        { "name": "사회보장급여 신청서", "issueUrl": null, "note": "주민센터에서 작성(예시 항목)" }
+      ],
+      "applyRoute": "주소지 동 주민센터 방문 신청(예시)",
+      "applyUrl": null,
+      "center": {
+        "name": "예시 동 주민센터",
+        "address": "서울특별시 영등포구 (예시 주소)",
+        "lat": 37.5264,
+        "lng": 126.8962
+      },
+      "notice": "상황에 따라 더 필요할 수 있어요. 최종 확인: 주민센터",
+      "verifyAt": "주소지 동 주민센터"
+    }
+  ],
+  "reply": "이야기해 줘서 고마워요. 전화하지 않고 상담을 시작할 수 있는 방법을 준비했어요. 서류 안내는 그대로 있어요.",
+  "followupQuestion": null,
+  "retryHint": false,
+  "quickReplies": ["준비서로 정리해 주세요", "조금 더 이야기할게요"],
+  "notice": "돈을 마음대로 쓰지 못하는 일도 상담할 수 있어요.",
+  "state": {
+    "concernRaised": true,
+    "noCall": true,
+    "docServiceId": "WLF00003201",
+    "prepItems": {
+      "situationSummary": "근무시간이 줄어 월세가 부담됨. 같이 사는 사람이 카드를 가지고 있고 돈을 쓰면 계속 따짐",
+      "questions": ["주거급여를 신청할 수 있는지", "전화하지 않고 상담할 수 있는지"]
+    },
+    "summary": "월세 부담, 동거인이 카드 보관·지출을 따짐, 통화 어려움"
+  },
+  "meta": { "llmCalls": 2, "ms": 4100, "tokens": null }
+}

@@ -1,0 +1,46 @@
+{
+  "crisis": { "level": "none", "category": null, "noCall": false },
+  "cards": [
+    {
+      "type": "document",
+      "id": "document:WLF00003201",
+      "source": { "name": "예시 데이터(목) — #10 수작업 서류 표로 교체", "checkedAt": "2026-12-18" },
+      "serviceId": "WLF00003201",
+      "serviceName": "주거급여",
+      "bringDocs": [
+        { "name": "신분증", "issueUrl": null, "note": null },
+        { "name": "임대차계약서 사본", "issueUrl": null, "note": "예시 항목" },
+        { "name": "통장 사본", "issueUrl": null, "note": "예시 항목" }
+      ],
+      "writeDocs": [
+        { "name": "사회보장급여 신청서", "issueUrl": null, "note": "주민센터에서 작성(예시 항목)" }
+      ],
+      "applyRoute": "주소지 동 주민센터 방문 신청(예시)",
+      "applyUrl": null,
+      "center": {
+        "name": "예시 동 주민센터",
+        "address": "서울특별시 영등포구 (예시 주소)",
+        "lat": 37.5264,
+        "lng": 126.8962
+      },
+      "notice": "상황에 따라 더 필요할 수 있어요. 최종 확인: 주민센터",
+      "verifyAt": "주소지 동 주민센터"
+    }
+  ],
+  "reply": "월세 때문에 걱정이 많으셨겠어요. 주민센터에 갈 때 챙길 것을 한 장으로 정리했어요.",
+  "followupQuestion": null,
+  "retryHint": false,
+  "quickReplies": [],
+  "notice": null,
+  "state": {
+    "concernRaised": false,
+    "noCall": false,
+    "docServiceId": "WLF00003201",
+    "prepItems": {
+      "situationSummary": "근무시간이 줄어 이번 달 월세가 부담됨",
+      "questions": ["주거급여를 신청할 수 있는지"]
+    },
+    "summary": "월세 부담, 주민센터 준비물 문의"
+  },
+  "meta": { "llmCalls": 2, "ms": 3200, "tokens": null }
+}
